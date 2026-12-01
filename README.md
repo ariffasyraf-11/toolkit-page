@@ -29,3 +29,6 @@ QR codes use qrcode and support PNG download at 256, 512 or 1024 pixels. Passwor
 
 ## Developer utilities
 Base64 supports standard padded UTF-8 text (not binary file conversion); URL tools support component and full URI modes, not form-urlencoded plus conversion. SHA-256 and SHA-512 support text or files up to 5 MiB using Web Crypto in secure contexts. Hashing and encoding are not encryption. No new dependencies are required for these utilities.
+
+## External dependencies and APIs
+See [external dependency and API register](docs/EXTERNAL-DEPENDENCIES.md) for the audited package inventory, browser APIs, infrastructure and release controls. No remote utility-processing API is configured.
