@@ -1,0 +1,16 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import TextTool from '../../components/tools/TextTool';
+export function getStaticPaths() {
+  return [
+    {params:{slug:'word-counter'},props:{slug:'word-counter',title:'Word Counter',description:'Count words, Unicode code points, lines and estimated reading time. Words are whitespace-separated.'}},
+    {params:{slug:'case-converter'},props:{slug:'case-converter',title:'Case Converter',description:'Convert text to uppercase, lowercase, simple title case or sentence case.'}},
+    {params:{slug:'text-cleaner'},props:{slug:'text-cleaner',title:'Text Cleaner',description:'Trim line edges, collapse repeated spaces and remove blank lines. Output uses LF line endings.'}},
+  ];
+}
+interface Props {slug: 'word-counter' | 'case-converter' | 'text-cleaner'; title:string; description:string}
+const {slug,title,description}=Astro.props;
+---
+<ToolLayout slug={slug} title={title} description={description}>
+  <TextTool kind={slug} client:load />
+</ToolLayout>
