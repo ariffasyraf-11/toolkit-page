@@ -1,6 +1,6 @@
 # UtilityKit (toolkit-page)
 
-A browser-first toolkit hosted as static Astro output on Cloudflare Pages. Phase 2 adds Word Counter, Case Converter and Text Cleaner. Nine additional utilities are planned.
+A browser-first toolkit hosted as static Astro output on Cloudflare Pages. Phase 3 includes three text tools and three data tools. Six additional utilities are planned.
 
 ## Local setup
 Use Node.js 22 LTS (at least 22.12).
@@ -20,3 +20,6 @@ See [architecture](docs/ARCHITECTURE.md), [development](docs/DEVELOPMENT.md), [d
 
 ## Text utilities
 Text is processed in the browser. Word counts use whitespace-separated tokens; character counts use Unicode code points, not grapheme clusters. Case conversion uses simple Unicode-aware rules, not linguistic title casing. Text Cleaner normalizes line endings to LF. Inputs are not stored.
+
+## Data utilities
+JSON formatting/minification uses native JSON parsing (large numbers follow JavaScript precision). CSV uses Papa Parse, requires unique nonblank headers and equal row widths, preserves strings, supports delimiter selection, UTF-8 files up to 5 MiB and 50-row previews. Processing and downloads are local.

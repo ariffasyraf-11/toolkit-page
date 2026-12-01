@@ -1,16 +1,15 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import TextTool from '../../components/tools/TextTool';
+import DataTool from '../../components/tools/DataTool';
+import { tools } from '../../data/tools';
+import { descriptions } from '../../data/descriptions';
 export function getStaticPaths() {
-  return [
-    {params:{slug:'word-counter'},props:{slug:'word-counter',title:'Word Counter',description:'Count words, Unicode code points, lines and estimated reading time. Words are whitespace-separated.'}},
-    {params:{slug:'case-converter'},props:{slug:'case-converter',title:'Case Converter',description:'Convert text to uppercase, lowercase, simple title case or sentence case.'}},
-    {params:{slug:'text-cleaner'},props:{slug:'text-cleaner',title:'Text Cleaner',description:'Trim line edges, collapse repeated spaces and remove blank lines. Output uses LF line endings.'}},
-  ];
+  return tools.filter(tool=>tool.available).map(tool=>({params:{slug:tool.slug},props:{slug:tool.slug,title:tool.name,description:descriptions[tool.slug] ?? tool.name,category:tool.category}}));
 }
-interface Props {slug: 'word-counter' | 'case-converter' | 'text-cleaner'; title:string; description:string}
-const {slug,title,description}=Astro.props;
+const {slug,title,description,category}=Astro.props;
 ---
 <ToolLayout slug={slug} title={title} description={description}>
-  <TextTool kind={slug} client:load />
+  {category==='Text' && <TextTool kind={slug as 'word-counter'|'case-converter'|'text-cleaner'} client:load />}
+  {category==='Data' && <DataTool kind={slug as 'json-formatter'|'csv-viewer'|'csv-to-json'} client:load />}
 </ToolLayout>
