@@ -43,7 +43,7 @@ export default function DeveloperTool({kind}: {kind: Kind}) {
     <label className="block">Input text<textarea className="mt-2 w-full rounded border p-3 font-mono" rows={8} value={input} onChange={e=>{invalidate();setInput(e.target.value);}}/></label>}
     <div className="flex flex-wrap gap-2"><button className={button} onClick={()=>void process()}>{hash?'Generate hash':mode==='encode'?'Encode':'Decode'}</button><button className={button} onClick={reset}>Reset</button></div>
     {error&&<p role="alert" className="rounded border border-red-500 p-3">{error}</p>}
-    <label className="block">Output<textarea readOnly className="mt-2 w-full rounded border p-3 font-mono" rows={6} value={output}/></label>
+    <div><label htmlFor="developer-output" className="block">Output</label><textarea id="developer-output" readOnly className="mt-2 w-full rounded border p-3 font-mono" rows={6} value={output}/></div>
     <div className="flex gap-2 flex-wrap"><button className={button} disabled={!output} onClick={()=>void copy()}>Copy output</button><button className={button} disabled={!output} onClick={()=>downloadFile(output,kind+'.txt','text/plain')}>Download text</button></div>
     <p className="text-sm opacity-80">{hash?'Hashes are not encryption and plain SHA hashes are not suitable for password storage.':kind==='base64'?'Standard padded Base64 for UTF-8 text. Encoding is not encryption.':'URL component mode escapes reserved characters; full URI mode preserves URI delimiters. Plus signs are not converted to spaces.'}</p>
     <p role="status">{status}</p>
