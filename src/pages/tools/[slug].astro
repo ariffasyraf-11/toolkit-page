@@ -1,6 +1,7 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import TextTool from '../../components/tools/TextTool';
+import DeveloperTool from '../../components/tools/DeveloperTool';
 import GeneratorTool from '../../components/tools/GeneratorTool';
 import DataTool from '../../components/tools/DataTool';
 import { tools } from '../../data/tools';
@@ -14,4 +15,5 @@ const {slug,title,description,category}=Astro.props;
   {category==='Text' && <TextTool kind={slug as 'word-counter'|'case-converter'|'text-cleaner'} client:load />}
   {category==='Data' && <DataTool kind={slug as 'json-formatter'|'csv-viewer'|'csv-to-json'} client:load />}
   {category==='Generators' && <GeneratorTool kind={slug as 'qr-code-generator'|'password-generator'|'uuid-generator'} client:load />}
+  {category==='Developer' && <DeveloperTool kind={slug as 'base64'|'url-encoder'|'hash-generator'} client:load />}
 </ToolLayout>
