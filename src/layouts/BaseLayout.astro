@@ -1,0 +1,23 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} | UtilityKit</title>
+  </head>
+  <body>
+    <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
+    <header class="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
+      <a href="/" class="font-bold">UtilityKit</a>
+      <nav aria-label="Primary"><a href="/tools/">Tools</a></nav>
+    </header>
+    <main id="main" class="mx-auto max-w-5xl px-6 py-8"><slot /></main>
+    <footer class="mx-auto max-w-5xl px-6 py-8 text-sm opacity-75">Browser-first utilities. No account required.</footer>
+  </body>
+</html>

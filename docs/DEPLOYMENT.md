@@ -1,0 +1,2 @@
+# Cloudflare Pages
+Connect ariffasyraf-11/toolkit-page to a Pages project using Git integration. Production branch main, build command npm run build, output dist, root repository, Node 22 (>=22.12), no secrets or bindings required. Enable branch previews for feature branches if desired. Do not publish production until the PR is approved. No Cloudflare SSR adapter is needed. GitHub Actions validates; Cloudflare publishes. Hosting connection and domain availability must be verified separately.

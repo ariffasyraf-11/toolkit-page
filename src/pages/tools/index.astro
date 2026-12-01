@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolDirectory from '../../components/ToolDirectory';
+---
+<BaseLayout title="Tools" description="Explore the planned UtilityKit tools.">
+  <h1 class="mb-3 text-3xl font-bold">Tool directory</h1>
+  <p class="mb-8">Phase 1 foundation. Individual utilities are not available yet.</p>
+  <ToolDirectory client:load />
+</BaseLayout>
