@@ -12,3 +12,5 @@ Each phase uses a distinct branch and PR; main remains unchanged during developm
 | 8 | feature/phase-8-extended-tools | Additional utilities after scope review |
 
 Phase 1 scaffold is implemented pending dependency installation and CI. All 12 tools remain planned.
+
+Phase 2: three text utilities implemented on a separate branch based on Phase 1. Awaiting validation and review. Nine tools remain planned.

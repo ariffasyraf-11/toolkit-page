@@ -2,9 +2,9 @@ export const categories = ['Text', 'Data', 'Generators', 'Developer'] as const;
 export type Category = (typeof categories)[number];
 export interface Tool { slug: string; name: string; category: Category; available: boolean }
 export const tools: readonly Tool[] = [
-  {slug:'word-counter',name:'Word Counter',category:'Text',available:false},
-  {slug:'case-converter',name:'Case Converter',category:'Text',available:false},
-  {slug:'text-cleaner',name:'Text Cleaner',category:'Text',available:false},
+  {slug:'word-counter',name:'Word Counter',category:'Text',available:true},
+  {slug:'case-converter',name:'Case Converter',category:'Text',available:true},
+  {slug:'text-cleaner',name:'Text Cleaner',category:'Text',available:true},
   {slug:'json-formatter',name:'JSON Formatter',category:'Data',available:false},
   {slug:'csv-viewer',name:'CSV Viewer',category:'Data',available:false},
   {slug:'csv-to-json',name:'CSV to JSON',category:'Data',available:false},
