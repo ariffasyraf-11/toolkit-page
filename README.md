@@ -1,6 +1,6 @@
 # UtilityKit (toolkit-page)
 
-A browser-first toolkit hosted as static Astro output on Cloudflare Pages. Phase 4 includes nine text, data and generator tools. Three developer tools are planned.
+A browser-first toolkit hosted as static Astro output on Cloudflare Pages. Phase 5 includes all 12 MVP tools across four categories.
 
 ## Local setup
 Use Node.js 22 LTS (at least 22.12).
@@ -26,3 +26,6 @@ JSON formatting/minification uses native JSON parsing (large numbers follow Java
 
 ## Generators
 QR codes use qrcode and support PNG download at 256, 512 or 1024 pixels. Passwords use rejection-sampled Web Crypto randomness, 8–128 characters and selected character groups. UUIDs use crypto.randomUUID (1–100 per batch). Secure contexts are required for browser crypto features. No generated values are persisted.
+
+## Developer utilities
+Base64 supports standard padded UTF-8 text (not binary file conversion); URL tools support component and full URI modes, not form-urlencoded plus conversion. SHA-256 and SHA-512 support text or files up to 5 MiB using Web Crypto in secure contexts. Hashing and encoding are not encryption. No new dependencies are required for these utilities.

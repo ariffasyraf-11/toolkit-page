@@ -8,4 +8,7 @@ export const descriptions: Record<string,string> = {
   'qr-code-generator':'Generate QR codes from text or URLs locally and download PNG images.',
   'password-generator':'Generate random passwords with configurable length and character groups using Web Crypto.',
   'uuid-generator':'Generate one or more random version 4 UUIDs locally.',
+  'base64':'Encode and decode UTF-8 text using standard Base64 locally.',
+  'url-encoder':'Encode and decode URL components or complete URIs.',
+  'hash-generator':'Generate SHA-256 and SHA-512 hexadecimal hashes from text or local files.',
 };

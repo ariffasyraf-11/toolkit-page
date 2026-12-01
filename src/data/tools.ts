@@ -11,7 +11,7 @@ export const tools: readonly Tool[] = [
   {slug:'qr-code-generator',name:'QR Code Generator',category:'Generators',available:true},
   {slug:'password-generator',name:'Password Generator',category:'Generators',available:true},
   {slug:'uuid-generator',name:'UUID Generator',category:'Generators',available:true},
-  {slug:'base64',name:'Base64 Encoder / Decoder',category:'Developer',available:false},
-  {slug:'url-encoder',name:'URL Encoder / Decoder',category:'Developer',available:false},
-  {slug:'hash-generator',name:'Hash Generator',category:'Developer',available:false},
+  {slug:'base64',name:'Base64 Encoder / Decoder',category:'Developer',available:true},
+  {slug:'url-encoder',name:'URL Encoder / Decoder',category:'Developer',available:true},
+  {slug:'hash-generator',name:'Hash Generator',category:'Developer',available:true},
 ];
