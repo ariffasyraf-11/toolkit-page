@@ -5,4 +5,7 @@ export const descriptions: Record<string,string> = {
   'json-formatter':'Format, minify and validate JSON locally. Paste text or select a UTF-8 JSON file up to 5 MiB.',
   'csv-viewer':'Inspect header-based CSV data with delimiter selection and paginated previews.',
   'csv-to-json':'Convert header-based CSV records to JSON. Cell values remain strings, preserving leading zeros.',
+  'qr-code-generator':'Generate QR codes from text or URLs locally and download PNG images.',
+  'password-generator':'Generate random passwords with configurable length and character groups using Web Crypto.',
+  'uuid-generator':'Generate one or more random version 4 UUIDs locally.',
 };

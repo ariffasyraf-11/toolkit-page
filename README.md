@@ -1,6 +1,6 @@
 # UtilityKit (toolkit-page)
 
-A browser-first toolkit hosted as static Astro output on Cloudflare Pages. Phase 3 includes three text tools and three data tools. Six additional utilities are planned.
+A browser-first toolkit hosted as static Astro output on Cloudflare Pages. Phase 4 includes nine text, data and generator tools. Three developer tools are planned.
 
 ## Local setup
 Use Node.js 22 LTS (at least 22.12).
@@ -23,3 +23,6 @@ Text is processed in the browser. Word counts use whitespace-separated tokens; c
 
 ## Data utilities
 JSON formatting/minification uses native JSON parsing (large numbers follow JavaScript precision). CSV uses Papa Parse, requires unique nonblank headers and equal row widths, preserves strings, supports delimiter selection, UTF-8 files up to 5 MiB and 50-row previews. Processing and downloads are local.
+
+## Generators
+QR codes use qrcode and support PNG download at 256, 512 or 1024 pixels. Passwords use rejection-sampled Web Crypto randomness, 8–128 characters and selected character groups. UUIDs use crypto.randomUUID (1–100 per batch). Secure contexts are required for browser crypto features. No generated values are persisted.
