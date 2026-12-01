@@ -11,6 +11,6 @@ const related = tools.filter(tool => tool.category === current?.category && tool
   <h1 class="mb-3 text-3xl font-bold">{title}</h1>
   <p class="mb-8 opacity-80">{description}</p>
   <slot />
-  <p class="my-8 rounded-lg border border-current/20 p-4 text-sm">Privacy: text processing takes place in your browser. This tool does not upload or store your input.</p>
+  <p class="my-8 rounded-lg border border-current/20 p-4 text-sm">Privacy: processing takes place in your browser. This tool does not upload or store your input.</p>
   {related.length > 0 && <aside><h2 class="mb-3 text-xl font-semibold">Related tools</h2><ul class="flex flex-wrap gap-4">{related.map(tool => <li><a class="underline" href={'/tools/' + tool.slug + '/'}>{tool.name}</a></li>)}</ul></aside>}
 </BaseLayout>
