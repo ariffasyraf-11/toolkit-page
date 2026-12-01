@@ -1,0 +1,2 @@
+# Tool standards
+Use stable slugs and the central registry. Only mark tools available after a functional route and tests exist. Use consistent input, output, copy, reset, error and accessible labeling controls. Process input locally; do not persist tool contents or secrets. Validate inputs and handle large files safely. Keep pure computation separate from React and test edge cases. Add unique page metadata and usage guidance. Use Web Crypto for secure random generation and hashing.
