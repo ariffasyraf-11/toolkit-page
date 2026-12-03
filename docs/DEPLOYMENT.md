@@ -11,3 +11,6 @@ If using Workers Builds, static assets are still dist. This phase does not add o
 
 ## Validation
 Build with npm run build and npm run release:check. Verify all routes, HTTPS, headers, canonical URLs, sitemap, robots, 404 HTTP status, downloads, clipboard and local processing on the deployed origin. Cloudflare Pages reads public/_headers copied into dist. CSP permits inline scripts/styles for Astro/theme compatibility and data/blob for local QR/download behavior; this is not a strict nonce-based CSP. Test headers on the actual host. See RELEASE.md for outstanding gates. Roll back using the host's previous successful deployment if needed.
+
+## Release candidate deployment
+The approved Phase 7 RC may deploy from main after merge. Verify the actual deployment before final public release acceptance; do not treat a successful GitHub workflow or automatic deployment as final acceptance. The operator must supply the verified production origin and complete the hosting checks in RELEASE.md. No hosting migration or settings change is implied by RC merge.

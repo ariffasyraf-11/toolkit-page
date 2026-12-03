@@ -11,4 +11,15 @@ Each phase uses a distinct branch and PR; main remains unchanged during developm
 | 7 | feature/phase-7-public-release | SEO, privacy, tests, deployment |
 | 8 | feature/phase-8-extended-tools | Additional utilities after scope review |
 
-Phases 1–6 merged after CI. Phase 7 release candidate adds public information, SEO configuration, security headers, output verification, network checks and release documentation. Dependency lockfile, audit/license review, actual host verification and release tag remain gates.
+Phases 1–6 merged after CI. Phase 7 RC approved for merge after validated checks; final release acceptance remains separate. See [RELEASE.md](RELEASE.md).
+
+| Milestone | Scope | Status |
+| --- | --- | --- |
+| 7 RC | Validated public release candidate | Approved for merge, subject to current head checks |
+| 7.1 | Dependency and CI modernization | Outstanding |
+| 7.2 | Licensing and distribution compliance | Outstanding |
+| 7.3 | Hosting, SEO, accessibility, cross-browser and performance acceptance | Outstanding |
+| 7.4 | Final approval, version/changelog and official release tag | Outstanding |
+| 8 | Extended utilities | Planned; scope review required |
+
+Use separate follow-up branches and reviewed pull requests. RC deployment does not constitute final acceptance.

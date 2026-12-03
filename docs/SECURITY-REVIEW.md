@@ -8,3 +8,6 @@ All CI steps passed; npm audit metadata reports zero vulnerabilities at every se
 
 ## Lockfile integration
 Import workflow 47037801396 succeeded and committed the exact lockfile at 68ea34b8ffd3bf7674037350a20b0ce55bff2317 on the Phase 7 branch. Temporary write-enabled workflow removed in the subsequent commit; ordinary validation uses read-only permissions and unconditional npm ci. Fresh CI remains required. No release tag or hosting changes.
+
+## Locked dependency verification and RC decision
+Workflow #13 (47037920359) on e33f346df5b806d4d600b2c455ed0d4e76c53162 passed npm ci, audit (zero reported vulnerabilities), checks, lint, unit tests, build, release output check and 12 browser tests. Output sizes match workflow #10. This supersedes earlier pending compatibility and lockfile checkpoints. Maintainer approved RC merge on 3 December 2026; final release acceptance remains gated by RELEASE.md. License obligations, deprecation modernization, live hosting and further quality verification are outstanding. No release tag or final security assurance is implied.

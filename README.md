@@ -40,3 +40,5 @@ Search and filter all 12 utilities, save favorites, revisit recent tools and sel
 See [release checklist](docs/RELEASE.md) and [deployment guide](docs/DEPLOYMENT.md). Run npm run build and npm run release:check. Set SITE_URL only to the verified production HTTPS origin. No release tag or live deployment is assumed.
 
 See [dependency security review](docs/SECURITY-REVIEW.md) for the Phase 7 audit and remediation status.
+
+The maintainer approved the validated Phase 7 release candidate for main, subject to current head validation. This is not final public release acceptance. Remaining license, maintenance, hosting and quality checks are tracked in [RELEASE.md](docs/RELEASE.md). No final version tag is created by the RC merge.

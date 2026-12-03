@@ -1,19 +1,27 @@
-# Public release checklist
-Phase 7 prepares a release candidate, not a verified public deployment.
+# Release candidate and final public release acceptance
 
-## Automated gates
-- Install dependencies; type check, lint, unit tests, static build and browser tests.
-- npm run release:check verifies expected output routes and prints total/JS byte counts (not measured browser performance).
-- Browser test observes remote HTTP(S) requests during representative JSON, QR and hash operations on local production preview.
-- CI records npm audit JSON and dependency tree as artifacts; review results manually. Audit reporting is not an automatic vulnerability clearance.
+Phase 7 is a release candidate (RC), not a certified final public release. On 3 December 2026 the maintainer approved merging the validated RC into main while retaining the remaining final acceptance requirements. A merge may trigger production deployment; it is not final release acceptance or permission to create a version tag.
 
-## Outstanding release gates
-- Lockfile imported from verified workflow #10; CI now requires npm ci. Confirm fresh CI passes on the locked dependency tree.
-- Review npm audit findings, transitive package licenses and supply-chain risks; document decisions. No license compliance or vulnerability-free claim.
-- Configure verified production SITE_URL (HTTPS origin); test sitemap and canonical metadata. Set PUBLIC_PREVIEW=true for preview environment and protect previews if appropriate.
-- Test actual Cloudflare deployment, headers, real HTTP 404 response, network behavior, mobile layout, browser compatibility and keyboard accessibility. Review privacy notice with operator and hosting settings.
-- Check bundle report and measure performance on target devices. Set budgets after baseline measurement.
-- Only after approval and all release gates: merge, verify production, update changelog/version and create release tag. No tag is created during development.
+## Gate A — Release candidate merge
+- [x] Commit npm-generated package-lock.json and require npm ci.
+- [x] Verify locked dependency installation, high/critical audit gate, type checks, lint, unit tests, build, release output verification and browser tests on the application baseline.
+- [x] Workflow #13 (47037920359), commit e33f346df5b806d4d600b2c455ed0d4e76c53162: zero reported npm vulnerabilities, 12/12 browser tests, 20 required output files, 495034 total bytes and 291210 JS bytes.
+- [x] Record dependency/license inventory and known limitations in SECURITY-REVIEW.md.
+- [x] Explicit maintainer approval to merge as an RC, not final release.
+- [ ] Verify current PR head checks, merge compatibility and merge to main. No checks may be bypassed.
 
-## Security review checkpoint
-See [SECURITY-REVIEW.md](SECURITY-REVIEW.md). Initial audit identified critical/high findings; remediation is proposed and the upgraded build must pass. CI now gates on high/critical vulnerabilities and exports lockfile/license inventory. Lockfile committed; do not merge until fresh npm ci and compatibility/security checks are verified.
+## Gate B — Final public release acceptance (outstanding)
+Complete and record evidence before declaring v1.0.0 or creating the final release tag:
+- [ ] Review transitive package licenses, distributed bundles, required notices/attribution and supply-chain risks; resolve obligations. Inventory is not legal clearance.
+- [ ] Modernize deprecated ESLint/typescript-eslint and GitHub Actions versions on separate maintenance branches; rerun audit, lockfile validation and regression tests. Review remaining transitive API warnings.
+- [ ] Configure verified production SITE_URL (HTTPS origin), verify canonical URLs, sitemap and robots. Set PUBLIC_PREVIEW=true for previews and consider access controls.
+- [ ] Verify actual Cloudflare deployment, HTTPS, response headers/CSP, real HTTP 404 status, clipboard/downloads and live network behavior for all utilities. Review host logging/analytics and privacy notice with operator.
+- [ ] Perform mobile, cross-browser and keyboard/accessibility acceptance testing.
+- [ ] Review bundle measurements and benchmark target-device performance; establish appropriate budgets.
+- [ ] Recheck security audit and licenses against the final locked tree; record evidence and obtain explicit final release approval.
+- [ ] Update version/changelog and create the official release tag only after final acceptance.
+
+## Validation and maintenance
+npm run release:check verifies expected files and reports uncompressed output sizes, not browser performance. The current browser network test covers representative JSON, QR and hash operations on local preview, not all live tools. CI exports audit, dependency tree, lockfile and license inventory and fails on high/critical audit findings. Zero reported vulnerabilities is not a security guarantee. See [SECURITY-REVIEW.md](SECURITY-REVIEW.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
+
+Keep follow-up implementation on separate branches with reviewed PRs; main remains the deployment branch. No hosting settings or release tag are changed by RC approval.
