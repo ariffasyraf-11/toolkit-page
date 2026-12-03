@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolDirectory from '../components/ToolDirectory';
+import {tools} from '../data/tools';
+const count=tools.filter(tool=>tool.available).length;
 ---
-<BaseLayout title="Home" description="A browser-first collection of practical online utilities.">
-  <section class="space-y-5 py-12">
-    <p class="text-sm font-semibold uppercase tracking-widest">Free · Browser-first</p>
-    <h1 class="max-w-2xl text-4xl font-bold sm:text-6xl">Everyday tools, in one place.</h1>
-    <p class="max-w-xl text-lg opacity-80">A collection of text, data, generator and developer tools built for local processing. All 12 text, data, generator and developer utilities are now available.</p>
-    <a class="inline-block rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white" href="/tools/">Explore tools</a>
-  </section>
+<BaseLayout title="Home" description="Free browser-first text, data, generator and developer tools.">
+<section class="hero mb-10"><p class="eyebrow">FREE UTILITIES · LOCAL PROCESSING</p><h1 class="max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">Everyday tools, in one place.</h1><p class="max-w-2xl text-lg muted">Work with text, CSV, JSON, QR codes and developer formats without uploading your data. Find the right tool and get back to work.</p><a class="primary-action inline-block" href="/tools/">Explore tools</a><div class="grid gap-3 sm:grid-cols-3"><div class="hero-stat"><strong>{count}</strong><span>Available tools</span></div><div class="hero-stat"><strong>4</strong><span>Tool categories</span></div><div class="hero-stat"><strong>Local</strong><span>Data processing</span></div></div></section>
+<section aria-labelledby="discover"><h2 id="discover" class="mb-4 text-2xl font-bold">Find a utility</h2><ToolDirectory client:load /></section>
 </BaseLayout>

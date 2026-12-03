@@ -32,3 +32,6 @@ Base64 supports standard padded UTF-8 text (not binary file conversion); URL too
 
 ## External dependencies and APIs
 See [external dependency and API register](docs/EXTERNAL-DEPENDENCIES.md) for the audited package inventory, browser APIs, infrastructure and release controls. No remote utility-processing API is configured.
+
+## User experience (Phase 6)
+Search and filter all 12 utilities, save favorites, revisit recent tools and select a light, dark or system theme. Only preference metadata is stored locally. See [user experience](docs/USER-EXPERIENCE.md).

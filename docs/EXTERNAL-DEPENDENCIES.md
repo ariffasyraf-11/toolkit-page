@@ -84,3 +84,6 @@ These findings do not prove that all transitive dependencies are secure or that 
 - Add a production browser network regression check and review hosting analytics/telemetry settings separately. Reassess this register whenever the manifest, build pipeline, hosting setup or tool integrations change.
 
 This audit does not modify application behavior. Phases 3–5 remain separate and must be merged in dependency order after approval and validation.
+
+## Phase 6 addendum
+No new npm dependency or external service. Browser-native localStorage stores only theme, favorite tool slugs and up to six recent tool slugs. DOM events synchronize preference components and storage events handle other tabs. Tool payloads are not persisted. The original Phase 5 audit remains a baseline; hosting and transitive dependency review remain outstanding.

@@ -1,23 +1,26 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+import ThemeControl from '../components/ThemeControl';
+interface Props { title:string; description:string }
+const {title,description}=Astro.props;
+const onTools=Astro.url.pathname.startsWith('/tools');
 ---
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <title>{title} | UtilityKit</title>
-  </head>
-  <body>
-    <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
-    <header class="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
-      <a href="/" class="font-bold">UtilityKit</a>
-      <nav aria-label="Primary"><a href="/tools/">Tools</a></nav>
-    </header>
-    <main id="main" class="mx-auto max-w-5xl px-6 py-8"><slot /></main>
-    <footer class="mx-auto max-w-5xl px-6 py-8 text-sm opacity-75">Browser-first utilities. No account required.</footer>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content={description} />
+<title>{title} | UtilityKit</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<script is:inline>
+try { const p=JSON.parse(localStorage.getItem('utilitykit.preferences.v1')||'{}'); if(['light','dark','system'].includes(p?.theme))document.documentElement.dataset.theme=p.theme; } catch {}
+</script>
+</head>
+<body>
+<a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
+<header class="site-header"><div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6"><a href="/" class="brand"><span class="brand-mark" aria-hidden="true">U</span> UtilityKit</a><nav aria-label="Primary" class="flex items-center gap-4 text-sm"><a href="/" aria-current={!onTools?'page':undefined}>Home</a><a href="/tools/" aria-current={onTools?'page':undefined}>Tools</a></nav><ThemeControl client:load /></div></header>
+<main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6"><slot /></main>
+<footer class="site-footer"><div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-4 py-6 text-sm sm:px-6"><span>UtilityKit · Browser-first utilities</span><span>No account required · Local processing</span></div></footer>
+</body>
 </html>

@@ -1,0 +1,4 @@
+# Phase 6 user experience
+Responsive application shell, home and directory search, category filters, favorites, six most recent distinct tools, manual light/dark/system themes, shared tool workspace, related links, favicon and visible keyboard focus. All 12 existing routes and processing functions are preserved.
+Preferences use localStorage key utilitykit.preferences.v1 containing only theme, favorite slugs and recent slugs. No input, output, password, file content or filename is saved. Invalid entries are filtered, inaccessible storage falls back to in-memory preferences for the current page, and clear controls are provided. No new package or external service is required.
+Testing: unit coverage for preference parsing and ordering; browser coverage for filtering, saving, recent history and theme persistence. Visual and cross-browser review remain release tasks. Dependency lockfile, security/license inventory and deployment verification remain outstanding.
