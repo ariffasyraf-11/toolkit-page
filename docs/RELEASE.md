@@ -8,12 +8,12 @@ Phase 7 is a release candidate (RC), not a certified final public release. On 3 
 - [x] Workflow #13 (47037920359), commit e33f346df5b806d4d600b2c455ed0d4e76c53162: zero reported npm vulnerabilities, 12/12 browser tests, 20 required output files, 495034 total bytes and 291210 JS bytes.
 - [x] Record dependency/license inventory and known limitations in SECURITY-REVIEW.md.
 - [x] Explicit maintainer approval to merge as an RC, not final release.
-- [ ] Verify current PR head checks, merge compatibility and merge to main. No checks may be bypassed.
+- [x] Workflow #14 (47039229290) passed on 9c5d68aa2f09d449c63c8f39157fa050bdba6ae6; PR #7 merged to main at f9c3266e0d2818f3c53c2b8bcb3e24d8de4a64d2. No checks bypassed.
 
 ## Gate B — Final public release acceptance (outstanding)
 Complete and record evidence before declaring v1.0.0 or creating the final release tag:
 - [ ] Review transitive package licenses, distributed bundles, required notices/attribution and supply-chain risks; resolve obligations. Inventory is not legal clearance.
-- [ ] Modernize deprecated ESLint/typescript-eslint and GitHub Actions versions on separate maintenance branches; rerun audit, lockfile validation and regression tests. Review remaining transitive API warnings.
+- [ ] Phase 7.1 direct tooling modernization implemented; workflow #16 passed with ESLint 10 and modern actions. Require final locked CI and approved merge. Remaining transitive API warnings tracked in DEPENDENCY-MODERNIZATION.md; review again at final acceptance.
 - [ ] Configure verified production SITE_URL (HTTPS origin), verify canonical URLs, sitemap and robots. Set PUBLIC_PREVIEW=true for previews and consider access controls.
 - [ ] Verify actual Cloudflare deployment, HTTPS, response headers/CSP, real HTTP 404 status, clipboard/downloads and live network behavior for all utilities. Review host logging/analytics and privacy notice with operator.
 - [ ] Perform mobile, cross-browser and keyboard/accessibility acceptance testing.

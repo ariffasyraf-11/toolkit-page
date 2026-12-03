@@ -3,7 +3,7 @@
 A browser-first toolkit designed for static Astro deployment on Cloudflare Pages. Phase 5 includes all 12 MVP tools across four categories.
 
 ## Local setup
-Use Node.js 22 LTS (at least 22.12).
+Use Node.js 22 LTS (at least 22.13).
 ```sh
 npm ci
 npm run dev
@@ -17,6 +17,10 @@ npm run test:e2e
 The npm-generated package-lock.json is committed. Use npm ci for reproducible installs; update the lockfile only with intentional dependency changes.
 
 See [architecture](docs/ARCHITECTURE.md), [development](docs/DEVELOPMENT.md), [deployment](docs/DEPLOYMENT.md), [roadmap](docs/ROADMAP.md) and [tool standards](docs/TOOL-STANDARDS.md).
+
+## Dependency management
+
+Use `npm ci` for a fresh clone, clean reinstall or after pulling a changed lockfile. It installs the committed versions without rewriting the lockfile. Use `npm install <package>` or `npm install -D <package>` when intentionally adding dependencies; `npm update` and `npm uninstall <package>` are also supported. Review and commit both package.json and package-lock.json when changed, then run audit and tests. Normal local development only needs `npm run dev` after installation.
 
 ## Text utilities
 Text is processed in the browser. Word counts use whitespace-separated tokens; character counts use Unicode code points, not grapheme clusters. Case conversion uses simple Unicode-aware rules, not linguistic title casing. Text Cleaner normalizes line endings to LF. Inputs are not stored.
@@ -41,4 +45,4 @@ See [release checklist](docs/RELEASE.md) and [deployment guide](docs/DEPLOYMENT.
 
 See [dependency security review](docs/SECURITY-REVIEW.md) for the Phase 7 audit and remediation status.
 
-The maintainer approved the validated Phase 7 release candidate for main, subject to current head validation. This is not final public release acceptance. Remaining license, maintenance, hosting and quality checks are tracked in [RELEASE.md](docs/RELEASE.md). No final version tag is created by the RC merge.
+The maintainer merged the validated Phase 7 release candidate into main after workflow #14 passed. This is not final public release acceptance. Remaining license, maintenance, hosting and quality checks are tracked in [RELEASE.md](docs/RELEASE.md). No final version tag is created by the RC merge.

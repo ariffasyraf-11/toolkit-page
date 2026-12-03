@@ -96,3 +96,10 @@ Initial audit recommends Astro ^7.4.14 and Vitest ^5.1.2, now proposed in the ma
 
 ## Locked dependency baseline
 Workflow #10 reported zero vulnerabilities; the exact npm-generated lockfile was committed by the verified import workflow. CI now requires npm ci; the temporary import workflow is removed. See SECURITY-REVIEW.md for audit provenance and remaining license obligations.
+
+## Phase 7.1 modernization
+GitHub Actions checkout, setup-node and upload-artifact move from v4 to v5 (Node 24 action runtime). Node 22 remains the application runtime. npm caching uses the committed lockfile. ESLint flat config no longer calls the deprecated typescript-eslint helper. ESLint major upgrade and locked compatibility validation are pending; no new application APIs.
+
+Phase 7.1 follow-up: upload-artifact v6 targets Node 24; ESLint ^10.16.0 and typescript-eslint ^8.74.0 selected, Node 22 minimum raised to 22.13. Actual resolved tree and audit pending migration CI. No runtime package ranges changed.
+
+Workflow #16 verified ESLint 10.16.0, typescript-eslint 8.74.0 and Node 22.23.5; zero reported vulnerabilities. Exact generated lockfile imported; permanent engine-strict npm ci restored. Final current-head validation and license review pending. Transitive Node API warnings remain tracked.
