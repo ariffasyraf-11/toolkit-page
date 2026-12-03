@@ -87,3 +87,12 @@ This audit does not modify application behavior. Phases 3–5 remain separate an
 
 ## Phase 6 addendum
 No new npm dependency or external service. Browser-native localStorage stores only theme, favorite tool slugs and up to six recent tool slugs. DOM events synchronize preference components and storage events handle other tabs. Tool payloads are not persisted. The original Phase 5 audit remains a baseline; hosting and transitive dependency review remain outstanding.
+
+## Phase 7 addendum
+No new application packages or remote utility APIs. CI adds npm audit and npm ls reporting via npm and artifact upload via GitHub Actions. SITE_URL and PUBLIC_PREVIEW are optional public build settings, not secrets. Resolved lockfile, review of audit and licenses, actual hosting/network validation remain release gates.
+
+## Phase 7 security remediation
+Initial audit recommends Astro ^7.4.14 and Vitest ^5.1.2, now proposed in the manifest. See [security review](SECURITY-REVIEW.md). Earlier tables are historical baseline ranges. No new remote runtime integration. CI generates a lockfile and license inventory for review.
+
+## Locked dependency baseline
+Workflow #10 reported zero vulnerabilities; the exact npm-generated lockfile was committed by the verified import workflow. CI now requires npm ci; the temporary import workflow is removed. See SECURITY-REVIEW.md for audit provenance and remaining license obligations.

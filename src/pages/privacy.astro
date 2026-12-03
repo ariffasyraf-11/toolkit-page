@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Privacy" description="How UtilityKit handles tool inputs, browser preferences and hosting requests.">
+<h1 class="mb-6 text-4xl font-bold">Privacy information</h1>
+<div class="surface space-y-5 p-6">
+<h2 class="text-xl font-semibold">Tool inputs and results</h2>
+<p>The application processes text and selected files in your browser. Its utility code does not upload or persist your input, generated passwords, file contents or conversion results. Copying and downloading intentionally places data on your device or clipboard.</p>
+<h2 class="text-xl font-semibold">Browser storage</h2>
+<p>LocalStorage stores your theme, favorite tool identifiers and up to six recently visited tool identifiers under utilitykit.preferences.v1. You can clear favorites and recent history from the directory, or remove all preferences using your browser's site-data settings.</p>
+<h2 class="text-xl font-semibold">Hosting and external services</h2>
+<p>The website host receives ordinary web requests, which may include IP address, browser information and requested paths. Hosting-provider logs, analytics or other settings are controlled separately from the application. The current source does not configure advertising, analytics scripts, accounts or remote utility APIs.</p>
+<h2 class="text-xl font-semibold">Third-party libraries</h2>
+<p>Bundled libraries include React, Papa Parse and qrcode. They are used locally by the application. See the <a class="underline" href="https://github.com/ariffasyraf-11/toolkit-page/blob/main/docs/EXTERNAL-DEPENDENCIES.md">dependency register</a> for more information.</p>
+<h2 class="text-xl font-semibold">Questions and updates</h2>
+<p>Report application privacy concerns through the <a class="underline" href="https://github.com/ariffasyraf-11/toolkit-page/issues">repository issue tracker</a> without posting sensitive inputs or files. This notice describes the current application; the operator should review hosting settings and applicable privacy obligations before public release.</p>
+</div>
+</BaseLayout>
