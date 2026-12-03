@@ -17,5 +17,17 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - run: npm run release:check
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Collect dependency reports
+        if: always()
+        run: |
+          mkdir -p release-reports
+          npm audit --json > release-reports/npm-audit.json || true
+          npm ls --all --json > release-reports/npm-tree.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-reports
+          path: release-reports/

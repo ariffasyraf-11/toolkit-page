@@ -11,4 +11,4 @@ Each phase uses a distinct branch and PR; main remains unchanged during developm
 | 7 | feature/phase-7-public-release | SEO, privacy, tests, deployment |
 | 8 | feature/phase-8-extended-tools | Additional utilities after scope review |
 
-Phases 1–5 merged after CI. Phase 6 implements responsive navigation, discovery, favorites, recent tools, theme preferences and shared workspace; pending CI and review. Phase 7 remains planned.
+Phases 1–6 merged after CI. Phase 7 release candidate adds public information, SEO configuration, security headers, output verification, network checks and release documentation. Dependency lockfile, audit/license review, actual host verification and release tag remain gates.

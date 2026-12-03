@@ -1,6 +1,6 @@
 # UtilityKit (toolkit-page)
 
-A browser-first toolkit hosted as static Astro output on Cloudflare Pages. Phase 5 includes all 12 MVP tools across four categories.
+A browser-first toolkit designed for static Astro deployment on Cloudflare Pages. Phase 5 includes all 12 MVP tools across four categories.
 
 ## Local setup
 Use Node.js 22 LTS (at least 22.12).
@@ -35,3 +35,6 @@ See [external dependency and API register](docs/EXTERNAL-DEPENDENCIES.md) for th
 
 ## User experience (Phase 6)
 Search and filter all 12 utilities, save favorites, revisit recent tools and select a light, dark or system theme. Only preference metadata is stored locally. See [user experience](docs/USER-EXPERIENCE.md).
+
+## Release candidate (Phase 7)
+See [release checklist](docs/RELEASE.md) and [deployment guide](docs/DEPLOYMENT.md). Run npm run build and npm run release:check. Set SITE_URL only to the verified production HTTPS origin. No release tag or live deployment is assumed.

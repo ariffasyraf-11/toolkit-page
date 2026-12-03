@@ -15,7 +15,8 @@
     "lint": "eslint src tests",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "release:check": "node scripts/release-check.mjs"
   },
   "dependencies": {
     "astro": "^6.0.0",
