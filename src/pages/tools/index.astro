@@ -2,8 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolDirectory from '../../components/ToolDirectory';
 ---
-<BaseLayout title="Tools" description="Explore the planned UtilityKit tools.">
-  <h1 class="mb-3 text-3xl font-bold">Tool directory</h1>
-  <p class="mb-8">Explore available utilities and upcoming tools.</p>
-  <ToolDirectory client:load />
+<BaseLayout title="Tools" description="Browse all twelve UtilityKit tools by category, search or favorites.">
+<p class="eyebrow">UTILITY DIRECTORY</p><h1 class="mb-3 text-4xl font-bold">Tool directory</h1><p class="mb-8 muted">Find tools by name, description or category. Save your favorites for quicker access.</p><ToolDirectory client:load />
 </BaseLayout>
