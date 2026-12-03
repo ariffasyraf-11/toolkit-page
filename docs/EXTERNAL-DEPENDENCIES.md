@@ -90,3 +90,6 @@ No new npm dependency or external service. Browser-native localStorage stores on
 
 ## Phase 7 addendum
 No new application packages or remote utility APIs. CI adds npm audit and npm ls reporting via npm and artifact upload via GitHub Actions. SITE_URL and PUBLIC_PREVIEW are optional public build settings, not secrets. Resolved lockfile, review of audit and licenses, actual hosting/network validation remain release gates.
+
+## Phase 7 security remediation
+Initial audit recommends Astro ^7.4.14 and Vitest ^5.1.2, now proposed in the manifest. See [security review](SECURITY-REVIEW.md). Earlier tables are historical baseline ranges. No new remote runtime integration. CI generates a lockfile and license inventory for review.

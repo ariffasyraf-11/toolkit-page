@@ -38,3 +38,5 @@ Search and filter all 12 utilities, save favorites, revisit recent tools and sel
 
 ## Release candidate (Phase 7)
 See [release checklist](docs/RELEASE.md) and [deployment guide](docs/DEPLOYMENT.md). Run npm run build and npm run release:check. Set SITE_URL only to the verified production HTTPS origin. No release tag or live deployment is assumed.
+
+See [dependency security review](docs/SECURITY-REVIEW.md) for the Phase 7 audit and remediation status.

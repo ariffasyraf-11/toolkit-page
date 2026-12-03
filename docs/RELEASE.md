@@ -14,3 +14,6 @@ Phase 7 prepares a release candidate, not a verified public deployment.
 - Test actual Cloudflare deployment, headers, real HTTP 404 response, network behavior, mobile layout, browser compatibility and keyboard accessibility. Review privacy notice with operator and hosting settings.
 - Check bundle report and measure performance on target devices. Set budgets after baseline measurement.
 - Only after approval and all release gates: merge, verify production, update changelog/version and create release tag. No tag is created during development.
+
+## Security review checkpoint
+See [SECURITY-REVIEW.md](SECURITY-REVIEW.md). Initial audit identified critical/high findings; remediation is proposed and the upgraded build must pass. CI now gates on high/critical vulnerabilities and exports lockfile/license inventory. Do not merge until the lockfile and compatibility/security checks are verified.

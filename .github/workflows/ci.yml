@@ -13,6 +13,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm install
+      - run: npm audit --audit-level=high
       - run: npm run check
       - run: npm run lint
       - run: npm test
@@ -26,6 +27,8 @@ jobs:
           mkdir -p release-reports
           npm audit --json > release-reports/npm-audit.json || true
           npm ls --all --json > release-reports/npm-tree.json || true
+          if [ -f package-lock.json ]; then cp package-lock.json release-reports/; fi
+          node scripts/license-inventory.mjs > release-reports/licenses.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
