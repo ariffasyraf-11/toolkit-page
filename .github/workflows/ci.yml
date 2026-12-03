@@ -13,7 +13,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - name: Install dependencies for lockfile migration
+        run: |
+          npm install --package-lock-only --ignore-scripts --engine-strict
+          npm ci --engine-strict
+          npm ls eslint typescript-eslint
+          node --version
       - run: npm audit --audit-level=high
       - run: npm run check
       - run: npm run lint
@@ -30,7 +35,7 @@ jobs:
           npm ls --all --json > release-reports/npm-tree.json || true
           if [ -f package-lock.json ]; then cp package-lock.json release-reports/; fi
           node scripts/license-inventory.mjs > release-reports/licenses.json
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: dependency-reports

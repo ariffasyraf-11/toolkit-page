@@ -1,7 +1,7 @@
 # Static deployment on Cloudflare
 
 ## Pages (original hosting target)
-Connect ariffasyraf-11/toolkit-page through Git integration. Production branch main; build command npm run build; output directory dist; repository root; Node 22 (>=22.12). No SSR adapter, API credentials or storage bindings required. Use feature/* preview branches as desired. The repository does not assume a live project name or URL.
+Connect ariffasyraf-11/toolkit-page through Git integration. Production branch main; build command npm run build; output directory dist; repository root; Node 22 (>=22.13). No SSR adapter, API credentials or storage bindings required. Use feature/* preview branches as desired. The repository does not assume a live project name or URL.
 
 ## SEO and preview variables
 Set SITE_URL in production build variables to the verified HTTPS origin (for example https://your-project.pages.dev), without a path. Omit until known; canonical tags are omitted and sitemap has no URLs without it. Set the same production SITE_URL in preview if desired and PUBLIC_PREVIEW=true in preview builds only. Preview HTML has noindex and robots disallows crawling; this is not access control. Protect previews with hosting access controls if needed. Production must not set PUBLIC_PREVIEW=true.

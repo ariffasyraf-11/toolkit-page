@@ -3,7 +3,7 @@
 A browser-first toolkit designed for static Astro deployment on Cloudflare Pages. Phase 5 includes all 12 MVP tools across four categories.
 
 ## Local setup
-Use Node.js 22 LTS (at least 22.12).
+Use Node.js 22 LTS (at least 22.13).
 ```sh
 npm ci
 npm run dev
