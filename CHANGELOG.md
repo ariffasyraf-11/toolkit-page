@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased — Phase 7.1 maintenance
-- Modernize CI action runtime and ESLint configuration; document dependency commands. Initial validation passed; ESLint 10 and upload-artifact v6 follow-up validation pending.
+- Modernize CI action runtime and ESLint configuration; document dependency commands. Workflow #16 passed with ESLint 10 and upload-artifact v6; generated lockfile committed and engine-strict npm ci restored. Final CI and merge approval pending.
 
 ## Unreleased — Phase 7 release candidate
 - About and privacy pages, custom 404, metadata, optional canonical origin, sitemap and robots.

@@ -10,4 +10,4 @@ Maintain [the external dependency and API register](EXTERNAL-DEPENDENCIES.md) wh
 - npm audit --audit-level=high: required security gate; review all reported severities.
 - Commit manifest and npm-generated lockfile together after reviewing changes. Do not hand-edit resolved entries, use --force or bypass peer checks. Run npm ci, checks, lint, tests, build, release check and browser tests before merge.
 
-Phase 7.1 requires Node 22.13 or newer in the Node 22 line for ESLint 10; keep .nvmrc at 22. Use a current patched Node 22 release. The temporary lockfile migration CI must be removed after committing the validated generated lockfile.
+Phase 7.1 requires Node 22.13 or newer in the Node 22 line for ESLint 10; keep .nvmrc at 22. Use a current patched Node 22 release. The validated lockfile is committed; permanent CI uses npm ci --engine-strict to reject unsupported engines.
