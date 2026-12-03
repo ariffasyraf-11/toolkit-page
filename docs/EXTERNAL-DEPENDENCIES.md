@@ -93,3 +93,6 @@ No new application packages or remote utility APIs. CI adds npm audit and npm ls
 
 ## Phase 7 security remediation
 Initial audit recommends Astro ^7.4.14 and Vitest ^5.1.2, now proposed in the manifest. See [security review](SECURITY-REVIEW.md). Earlier tables are historical baseline ranges. No new remote runtime integration. CI generates a lockfile and license inventory for review.
+
+## Locked dependency baseline
+Workflow #10 reported zero vulnerabilities; the exact npm-generated lockfile was committed by the verified import workflow. CI now requires npm ci; the temporary import workflow is removed. See SECURITY-REVIEW.md for audit provenance and remaining license obligations.
