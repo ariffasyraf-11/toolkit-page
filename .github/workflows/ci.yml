@@ -8,10 +8,11 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          cache: npm
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm run check
@@ -29,7 +30,7 @@ jobs:
           npm ls --all --json > release-reports/npm-tree.json || true
           if [ -f package-lock.json ]; then cp package-lock.json release-reports/; fi
           node scripts/license-inventory.mjs > release-reports/licenses.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: dependency-reports

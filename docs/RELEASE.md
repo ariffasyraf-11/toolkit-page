@@ -8,7 +8,7 @@ Phase 7 is a release candidate (RC), not a certified final public release. On 3 
 - [x] Workflow #13 (47037920359), commit e33f346df5b806d4d600b2c455ed0d4e76c53162: zero reported npm vulnerabilities, 12/12 browser tests, 20 required output files, 495034 total bytes and 291210 JS bytes.
 - [x] Record dependency/license inventory and known limitations in SECURITY-REVIEW.md.
 - [x] Explicit maintainer approval to merge as an RC, not final release.
-- [ ] Verify current PR head checks, merge compatibility and merge to main. No checks may be bypassed.
+- [x] Workflow #14 (47039229290) passed on 9c5d68aa2f09d449c63c8f39157fa050bdba6ae6; PR #7 merged to main at f9c3266e0d2818f3c53c2b8bcb3e24d8de4a64d2. No checks bypassed.
 
 ## Gate B — Final public release acceptance (outstanding)
 Complete and record evidence before declaring v1.0.0 or creating the final release tag:

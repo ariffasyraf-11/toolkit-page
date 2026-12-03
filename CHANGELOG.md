@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Phase 7.1 maintenance
+- Modernize CI action runtime and ESLint configuration; document dependency commands. Validation pending.
+
 ## Unreleased — Phase 7 release candidate
 - About and privacy pages, custom 404, metadata, optional canonical origin, sitemap and robots.
 - Static hosting security headers and immutable hashed asset caching.
