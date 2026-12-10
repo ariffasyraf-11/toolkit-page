@@ -18,12 +18,12 @@ Status: IN PROGRESS, not final release approval. Baseline main 2b534afebd6aa88be
 | Final acceptance | explicit maintainer approval, version/changelog and verified final versioned tree, then tag | Pending |
 
 ## Operator evidence (copy/paste results, no secrets)
-Confirmed origin: https://toolkit-page-2pr.pages.dev. No custom domain/DNS, Workers/Wrangler, functions, storage, authentication or paid integrations required. On 10 December 2026 direct web retrieval of homepage, robots.txt, sitemap.xml, notices and missing route was unavailable; no actual HTTP status or outage established.
+Confirmed origin: see the live application link in [README.md](../README.md). Substitute the real origin for the example below when running checks. No custom domain/DNS, Workers/Wrangler, functions, storage, authentication or paid integrations required. On 10 December 2026 direct web retrieval of homepage, robots.txt, sitemap.xml, notices and missing route was unavailable; no actual HTTP status or outage established.
 - Cloudflare Pages deployment ID / commit / timestamp:
 - Production SITE_URL and PUBLIC_PREVIEW status; preview variable/access policy:
 - Hosting logging/analytics and privacy review:
-- Run `node scripts/live-check.mjs https://toolkit-page-2pr.pages.dev` after confirming deployed candidate; attach output. Check HTTP redirect separately.
-- Run `node scripts/browser-performance.mjs https://toolkit-page-2pr.pages.dev` after Chromium installation; attach report and representative actual-device measurements.
+- Run `node scripts/live-check.mjs https://your-project.pages.dev` after confirming deployed candidate; attach output. Check HTTP redirect separately.
+- Run `node scripts/browser-performance.mjs https://your-project.pages.dev` after Chromium installation; attach report and representative actual-device measurements.
 - For each utility, record input/output correctness, reload, network/storage, relevant download and clipboard behavior. Use synthetic input only. Record QR scan on another device.
 - Manual device and assistive technology: use ACCESSIBILITY.md checklist; record OS/browser, date, pass/fail and issues.
 - Review actual live attribution and provider privacy settings.
@@ -33,3 +33,5 @@ R-7.2-01 remains RC-only, limited to original three advisories, expires earliest
 
 ## CI policy
 Standard CI unchanged. Extended validation remains manual for normal development and additionally runs on the named final-release PR only. It records production reports separately before preview build overwrites report paths; existing local browser measurement script runs before preview rebuild. No live host calls in automatic PR CI, no new npm packages. Final versioned candidate must be revalidated; no tag or package version change before final acceptance.
+
+Sanitize recorded evidence before committing: refer to README.md for the public origin and redact literal deployment URLs, private preview URLs, secrets and sensitive user data from copied reports. Preserve deployment commit/ID, timestamps, pass/fail results and relevant measurements. Full evidence may be kept privately by the operator. No acceptance requirement is waived.

@@ -2,6 +2,10 @@
 
 A browser-first toolkit designed for static Astro deployment on Cloudflare Pages. Phase 5 includes all 12 MVP tools across four categories.
 
+## Live application
+
+[Open UtilityKit](https://toolkit-page-2pr.pages.dev) — owner-confirmed Cloudflare Pages address. This is the sole committed literal production URL; the live release acceptance status is tracked separately. See [deployment configuration policy](docs/DEPLOYMENT.md#deployment-configuration-policy).
+
 ## Local setup
 Use Node.js 22 (at least 22.23.4; match the committed lockfile).
 ```sh
@@ -54,4 +58,4 @@ Original UtilityKit source retains existing copyright. No new open-source licens
 Standard `npm run test:e2e` runs the balanced five-environment suite (69 executions). Full release validation runs all 175: PowerShell `$env:UTILITYKIT_EXTENDED='true'; npm run test:e2e` (then remove the environment variable); POSIX `UTILITYKIT_EXTENDED=true npm run test:e2e`. See [accessibility](docs/ACCESSIBILITY.md) and [release requirements](docs/RELEASE.md).
 
 ## Production readiness
-See [deployment](docs/DEPLOYMENT.md) for static SEO/header checks, provisional build budgets, operator-run live checks and optional browser lab measurements. The owner-confirmed Pages address is https://toolkit-page-2pr.pages.dev; CI still uses a reserved synthetic origin. Custom domain/DNS, Workers migration, storage and other optional infrastructure are out of scope; see the deployment guide. Actual deployment acceptance remains separate.
+See [deployment](docs/DEPLOYMENT.md) for static SEO/header checks, provisional build budgets, operator-run live checks and optional browser lab measurements. The public deployment is linked below; CI uses a reserved synthetic origin. Custom domain/DNS, Workers migration, storage and other optional infrastructure are out of scope; see the deployment guide. Actual deployment acceptance remains separate.
