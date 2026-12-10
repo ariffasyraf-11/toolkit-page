@@ -1,0 +1,14 @@
+# Phase 7.2 licensing and distribution review
+
+Baseline: Phase 7.1 merge f9bb6aca74cc2e914c484ecd3601e304713076ad; workflow #19 passed. No project-level license is selected or granted. The maintainer must decide independently whether to license original source code. Third-party license obligations apply regardless.
+
+## Evidence and scope
+CI installs the locked tree, records installed package license metadata, and collects actual rendered JavaScript module contributors from the build. The distribution script copies available package license/copyright/notice texts into dist/third-party-notices.txt and records contributor and exception reports in release-reports. The About page links to notices. Review emitted client evidence against actual assets, verify completeness (including virtual modules, CSS, static assets and embedded notices), and review licenses that are missing, complex or non-permissive. The inventory is not legal clearance; package metadata alone does not establish obligations. Build-only packages are not automatically distributed. Do not assume devDependencies are excluded from output.
+
+## Outstanding acceptance
+- Inspect current CI artifacts and review generated notice accuracy/completeness.
+- Confirm production build generates notices and deployed link works.
+- Review CSS/assets and license obligations not covered by JS module attribution.
+- Resolve or explicitly document all review exceptions, with legal advice where appropriate.
+- Record maintainer source-license decision; do not add an open-source license without approval.
+- Preserve Phase 7.3A/B/C and final release gates. No final tag.

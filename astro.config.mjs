@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
+import { distributionInventory } from './scripts/distribution-inventory.mjs';
 const raw = process.env.SITE_URL;
 let site;
 if (raw) {
@@ -15,5 +16,5 @@ export default defineConfig({
   site,
   output: 'static',
   integrations: [react()],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss(), distributionInventory()] },
 });

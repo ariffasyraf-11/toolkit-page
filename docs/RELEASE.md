@@ -12,8 +12,10 @@ Phase 7 is a release candidate (RC), not a certified final public release. On 3 
 
 ## Gate B — Final public release acceptance (outstanding)
 Complete and record evidence before declaring v1.0.0 or creating the final release tag:
+- [ ] Maintainer decision on project source licensing (no license granted by this phase).
 - [ ] Review transitive package licenses, distributed bundles, required notices/attribution and supply-chain risks; resolve obligations. Inventory is not legal clearance.
-- [ ] Phase 7.1 direct tooling modernization implemented; workflow #16 passed with ESLint 10 and modern actions. Require final locked CI and approved merge. Remaining transitive API warnings tracked in DEPENDENCY-MODERNIZATION.md; review again at final acceptance.
+- [x] Phase 7.1 direct tooling modernization: workflow #19 passed and PR #8 merged at f9bb6aca74cc2e914c484ecd3601e304713076ad.
+- [ ] Review remaining upstream API deprecation warnings again at final acceptance.
 - [ ] Configure verified production SITE_URL (HTTPS origin), verify canonical URLs, sitemap and robots. Set PUBLIC_PREVIEW=true for previews and consider access controls.
 - [ ] Verify actual Cloudflare deployment, HTTPS, response headers/CSP, real HTTP 404 status, clipboard/downloads and live network behavior for all utilities. Review host logging/analytics and privacy notice with operator.
 - [ ] Perform mobile, cross-browser and keyboard/accessibility acceptance testing.
