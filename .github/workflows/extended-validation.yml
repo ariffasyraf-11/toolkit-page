@@ -20,7 +20,11 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+        env:
+          SITE_URL: https://utilitykit.example.invalid
       - run: npm run release:check
+        env:
+          SITE_URL: https://utilitykit.example.invalid
       - name: Install browser engines and system dependencies
         run: |
           for attempt in 1 2 3; do
@@ -31,6 +35,11 @@ jobs:
       - run: npm run test:e2e
         env:
           UTILITYKIT_EXTENDED: 'true'
+      - name: Verify preview SEO build
+        run: npm run build && npm run release:check
+        env:
+          SITE_URL: https://utilitykit.example.invalid
+          PUBLIC_PREVIEW: 'true'
       - run: git diff --exit-code -- package.json package-lock.json
       - name: Collect dependency reports
         if: always()

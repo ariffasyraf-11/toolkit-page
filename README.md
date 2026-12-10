@@ -52,3 +52,6 @@ Original UtilityKit source retains existing copyright. No new open-source licens
 
 ## Browser validation
 Standard `npm run test:e2e` runs the balanced five-environment suite (69 executions). Full release validation runs all 175: PowerShell `$env:UTILITYKIT_EXTENDED='true'; npm run test:e2e` (then remove the environment variable); POSIX `UTILITYKIT_EXTENDED=true npm run test:e2e`. See [accessibility](docs/ACCESSIBILITY.md) and [release requirements](docs/RELEASE.md).
+
+## Production readiness
+See [deployment](docs/DEPLOYMENT.md) for static SEO/header checks, provisional build budgets, operator-run live checks and optional browser lab measurements. The owner-confirmed Pages address is https://toolkit-page-2pr.pages.dev; CI still uses a reserved synthetic origin. Custom domain/DNS, Workers migration, storage and other optional infrastructure are out of scope; see the deployment guide. Actual deployment acceptance remains separate.
