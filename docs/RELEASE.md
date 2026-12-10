@@ -13,7 +13,7 @@ Phase 7 is a release candidate (RC), not a certified final public release. On 3 
 ## Gate B — Final public release acceptance (outstanding)
 Complete and record evidence before declaring v1.0.0 or creating the final release tag:
 - [x] Maintainer decision 10 December 2026: retain existing copyright; no new open-source license granted.
-- [ ] Review transitive package licenses, distributed bundles, required notices/attribution and supply-chain risks; resolve obligations. Inventory is not legal clearance.
+- [ ] Review transitive package licenses, distributed bundles, required notices/attribution and supply-chain risks; resolve obligations. Workflow #22 reviewed eight MIT contributors with notices and no automatic exceptions; verify completeness and live notice in final acceptance. Inventory is not legal clearance.
 - [x] Phase 7.1 direct tooling modernization: workflow #19 passed and PR #8 merged at f9bb6aca74cc2e914c484ecd3601e304713076ad.
 - [ ] Review remaining upstream API deprecation warnings again at final acceptance.
 - [ ] Configure verified production SITE_URL (HTTPS origin), verify canonical URLs, sitemap and robots. Set PUBLIC_PREVIEW=true for previews and consider access controls.

@@ -17,7 +17,7 @@ Phases 1–6 merged after CI. Phase 7 RC merged after workflow #14 passed; final
 | --- | --- | --- |
 | 7 RC | Validated public release candidate | Merged (PR #7) |
 | 7.1 | Dependency and CI modernization | Merged (PR #8) |
-| 7.2 | Licensing and distribution compliance | In development |
+| 7.2 | Licensing and distribution compliance | Initial licensing validation passed; security compatibility review pending |
 | 7.3A | Utility reliability, edge cases and privacy/security regression | Outstanding |
 | 7.3B | Cross-browser, mobile and accessibility acceptance | Outstanding |
 | 7.3C | Hosting, SEO, headers and performance acceptance | Outstanding |
