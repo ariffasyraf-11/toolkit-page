@@ -46,8 +46,8 @@ export default function DataTool({kind}: {kind: Kind}) {
       <input ref={fileRef} type="file" accept={json?'.json,application/json':'.csv,.tsv,text/csv,text/plain'} className="mt-2 block max-w-full" onChange={e=>{void loadFile(e.target.files?.[0]);e.target.value='';}} />
     </label>
     <label className="block font-semibold" htmlFor="data-input">Input text</label>
-    <textarea id="data-input" className="w-full rounded-lg border border-current/30 p-4 font-mono" rows={9} value={input} onChange={e=>change(e.target.value)} />
-    {json && <p className="text-sm">Formatting uses JavaScript numbers: large integers may lose precision, duplicate keys retain the last value, and numeric notation or key order may change. Keep the original for exact data preservation.</p>}
+    <textarea id="data-input" aria-invalid={!!error} aria-describedby={error?'data-error':json?'json-limitations':undefined} className="w-full rounded-lg border border-current/30 p-4 font-mono" rows={9} value={input} onChange={e=>change(e.target.value)} />
+    {json && <p id="json-limitations" className="text-sm">Formatting uses JavaScript numbers: large integers may lose precision, duplicate keys retain the last value, and numeric notation or key order may change. Keep the original for exact data preservation.</p>}
     <label className="block">{json?'Output format':'Delimiter'}
       {json?<select className="ml-3 rounded border p-2" value={indent} onChange={e=>{invalidate();setIndent(e.target.value);}}><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="minify">Minified</option></select>:
       <select className="ml-3 rounded border p-2" value={delimiter} onChange={e=>{invalidate();setDelimiter(e.target.value);}}><option value="">Auto detect</option><option value=",">Comma</option><option value=";">Semicolon</option><option value={'\t'}>Tab</option><option value="|">Pipe</option></select>}
@@ -57,11 +57,11 @@ export default function DataTool({kind}: {kind: Kind}) {
       <button className={button} onClick={()=>change(json?'{"name":"UtilityKit","active":true}':'name,quantity\nApple,2\nOrange,3')}>Load example</button>
       <button className={button} onClick={()=>{change('');setDelimiter('');setIndent('2');if(fileRef.current)fileRef.current.value='';}}>Reset</button>
     </div>
-    {error && <p role="alert" className="rounded border border-red-500 p-3">{error}</p>}
+    {error && <p id="data-error" role="alert" className="rounded border border-red-500 p-3">{error}</p>}
     {table && <div className="space-y-3">
       <p>{table.rows.length} rows · {table.headers.length} columns</p>
-      <div className="overflow-x-auto"><table className="w-full border-collapse text-sm"><thead><tr>{table.headers.map(header=><th scope="col" key={header} className="border p-2 text-left">{header}</th>)}</tr></thead><tbody>{table.rows.slice(page*50,page*50+50).map((row,i)=><tr key={page*50+i}>{row.map((cell,j)=><td key={j} className="border p-2 whitespace-pre-wrap">{cell}</td>)}</tr>)}</tbody></table></div>
-      <div className="flex flex-wrap items-center gap-3"><button className={button} disabled={page===0} onClick={()=>setPage(p=>p-1)}>Previous</button><span>Page {page+1} of {Math.max(1,Math.ceil(table.rows.length/50))}</span><button className={button} disabled={(page+1)*50>=table.rows.length} onClick={()=>setPage(p=>p+1)}>Next</button></div>
+      <div className="overflow-x-auto" role="region" aria-label="CSV preview" tabIndex={0}><table className="w-full border-collapse text-sm"><caption className="sr-only">CSV data preview</caption><thead><tr>{table.headers.map(header=><th scope="col" key={header} className="border p-2 text-left">{header}</th>)}</tr></thead><tbody>{table.rows.slice(page*50,page*50+50).map((row,i)=><tr key={page*50+i}>{row.map((cell,j)=><td key={j} className="border p-2 whitespace-pre-wrap">{cell}</td>)}</tr>)}</tbody></table></div>
+      <div className="flex flex-wrap items-center gap-3"><button className={button} disabled={page===0} onClick={()=>setPage(p=>p-1)}>Previous</button><span aria-live="polite">Page {page+1} of {Math.max(1,Math.ceil(table.rows.length/50))}</span><button className={button} disabled={(page+1)*50>=table.rows.length} onClick={()=>setPage(p=>p+1)}>Next</button></div>
     </div>}
     {kind!=='csv-viewer' && <div><label htmlFor="data-output" className="mb-2 block font-semibold">Output JSON</label><textarea id="data-output" readOnly value={output} className="w-full rounded-lg border border-current/30 p-4 font-mono" rows={9}/><div className="mt-2 flex flex-wrap gap-2"><button className={button} disabled={!output} onClick={copy}>Copy JSON</button><button className={button} disabled={!output} onClick={()=>downloadFile(output,'output.json','application/json')}>Download JSON</button></div></div>}
     <p role="status">{status}</p>

@@ -24,7 +24,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run release:check
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
       - name: Collect dependency reports
         if: always()

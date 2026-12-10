@@ -23,7 +23,7 @@ export default function GeneratorTool({kind}:{kind:Kind}) {
       let value:string;
       if(qr){if(!input.trim())throw new Error('Enter text or a URL.');if(new TextEncoder().encode(input).length>2000)throw new Error('QR input exceeds 2000 UTF-8 bytes.');value=await QRCode.toDataURL(input,{width:Number(size),margin:4,errorCorrectionLevel:'M'});}
       else value=password?generatePassword(Number(length),groups):generateUuids(Number(count)).join('\n');
-      if(token===generation.current)setOutput(value);
+      if(token===generation.current){setOutput(value);setStatus(qr?'QR code generated.':password?'Password generated.':'UUIDs generated.');}
     }catch(err){if(token===generation.current)setError(err instanceof Error?err.message:'Generation failed.');}
   }
   async function copy(){try{await navigator.clipboard.writeText(output);setStatus('Copied.');}catch{setStatus('Copy unavailable. Select the output manually.');}}
