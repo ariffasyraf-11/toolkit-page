@@ -23,9 +23,14 @@ for(const [slug,label,input,action,output] of cases){
       if(['http:','https:'].includes(u.protocol)&&(u.origin!==origin||r.method()!=='GET'||r.url().includes(marker)||r.postData()))unexpected.push(r.method()+' '+r.url());
     });
     await page.goto('/tools/'+slug+'/');
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
     await page.getByLabel(label,{exact:true}).fill(input);
     if(action)await page.getByRole('button',{name:action,exact:true}).click();
-    if(output)await expect(page.getByLabel(output,{exact:true})).not.toHaveValue('');
+    if(output){
+      const result=page.getByLabel(output,{exact:true});
+      await expect(result).toBeVisible();
+      await expect(result).toHaveValue(slug==='password-generator'?/^.{16}$/:slug==='uuid-generator'?/^[0-9a-f-]{36}\n[0-9a-f-]{36}$/:/[\s\S]+/);
+    }
     if(slug==='word-counter')await expect(page.getByText('Words',{exact:true}).locator('..')).toContainText('1');
     if(slug==='csv-viewer')await expect(page.getByRole('cell',{name:marker})).toBeVisible();
     if(slug==='qr-code-generator')await expect(page.getByRole('img',{name:'Generated QR code'})).toHaveAttribute('src',/^data:image\/png;base64,/);
@@ -44,6 +49,7 @@ for(const [slug,label,input,action,output] of cases){
     expect(serialized).not.toContain(marker);
     if(generated.length>12)expect(serialized).not.toContain(generated);
     await page.reload();
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
     if(output==='Generated output')await expect(page.getByLabel(output,{exact:true})).toHaveCount(0);
     else if(output)await expect(page.getByLabel(output,{exact:true})).toHaveValue('');
     expect(unexpected).toEqual([]);

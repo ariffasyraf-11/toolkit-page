@@ -39,3 +39,9 @@ jobs:
         with:
           name: dependency-reports
           path: release-reports/
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: browser-failure-evidence
+          path: test-results/
+          if-no-files-found: ignore
