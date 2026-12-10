@@ -16,11 +16,12 @@ Complete and record evidence before declaring v1.0.0 or creating the final relea
 - [ ] Review transitive package licenses, distributed bundles, required notices/attribution and supply-chain risks; resolve obligations. Workflow #22 reviewed eight MIT contributors with notices and no automatic exceptions; verify completeness and live notice in final acceptance. Inventory is not legal clearance.
 - [x] Phase 7.1 direct tooling modernization: workflow #19 passed and PR #8 merged at f9bb6aca74cc2e914c484ecd3601e304713076ad.
 - [ ] Review remaining upstream API deprecation warnings again at final acceptance.
+- [ ] Reconcile root Node engine minimum with locked Astro requirement >=22.23.4; use compatible patched Node 22 in the meantime.
 - [ ] Configure verified production SITE_URL (HTTPS origin), verify canonical URLs, sitemap and robots. Set PUBLIC_PREVIEW=true for previews and consider access controls.
 - [ ] Verify actual Cloudflare deployment, HTTPS, response headers/CSP, real HTTP 404 status, clipboard/downloads and live network behavior for all utilities. Review host logging/analytics and privacy notice with operator.
 - [ ] Perform mobile, cross-browser and keyboard/accessibility acceptance testing.
 - [ ] Review bundle measurements and benchmark target-device performance; establish appropriate budgets.
-- [ ] Review new moderate audit findings from workflow #21 and remediate or document justified acceptance; no forced Astro downgrade.
+- [ ] Resolve R-7.2-01 or obtain explicit bounded maintainer acceptance for the RC; workflow #23 found no compatible patch. Reassess before final release; no forced Astro downgrade. See SECURITY-REVIEW.md.
 - [ ] Recheck security audit and licenses against the final locked tree; record evidence and obtain explicit final release approval.
 - [ ] Update version/changelog and create the official release tag only after final acceptance.
 
