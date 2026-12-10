@@ -17,3 +17,5 @@ Verified artifact lockfile committed at a65667f9351265d4f1c57607a2f1cc519cd8658a
 
 ## Workflow #29 follow-up
 Run 48488947536 on 291997f passed immutable engine-strict installation (Node 22.23.5), 27 unit tests, build, 21 outputs and license review (8 contributors, no automatic exceptions). Browser tests 24/26: same two generator exact-label output assertions failed. Root cause not proven by logs alone. Separate label from textarea markup, wait for Astro island hydration before interaction/reload, and require visible output and expected password/UUID format rather than a negated empty-value assertion. Preserve storage/network/download checks. Upload browser failure evidence on failure for diagnosis. No dependency changes. Current-head CI required; no merge approval yet.
+
+Workflow #30 (48489430839) passed on f18b2d857196305e20eeda10263ed8dd634deae9: 27 unit and 26 browser tests, immutable engine-strict install, 21 outputs, 508975 total bytes, 292644 JS bytes, eight contributors and no automated licensing exceptions. PR #10 merged at ffafa004c4163176ca7fe4b99bf92fb64f329ff3. Phase 7.3B extends browser matrix; live and actual-device gates remain open.
