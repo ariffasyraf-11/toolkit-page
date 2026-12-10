@@ -1,5 +1,8 @@
 # External dependencies, integrations and API register
 
+## Current baseline (Phase 7.1 merged)
+Node 22 (minimum 22.13), Astro 7.4.14, React 19.3.1, Vitest 5.1.2, ESLint 10.16.0, typescript-eslint 8.74.0; exact versions in package-lock.json. CI uses checkout/setup-node v5, upload-artifact v6 and npm ci --engine-strict. Workflow #19 passed, PR #8 merged. Historical tables below are not current installation instructions. Phase 7.2 adds build distribution evidence and notices, with no new npm packages or runtime APIs.
+
 Audit baseline: Phase 5 commit 538e0bc417625d4ead4ff6fca97df093c1ce587d, 1 December 2026. Scope: tracked application source, package manifest, build configuration and CI. This is a static source audit, not a runtime network trace, security scan, license verification or transitive dependency inventory.
 
 ## External services and infrastructure

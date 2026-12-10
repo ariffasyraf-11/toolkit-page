@@ -16,9 +16,11 @@ Phases 1–6 merged after CI. Phase 7 RC merged after workflow #14 passed; final
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | 7 RC | Validated public release candidate | Merged (PR #7) |
-| 7.1 | Dependency and CI modernization | Implementation complete; final locked CI and approval pending |
-| 7.2 | Licensing and distribution compliance | Outstanding |
-| 7.3 | Hosting, SEO, accessibility, cross-browser and performance acceptance | Outstanding |
+| 7.1 | Dependency and CI modernization | Merged (PR #8) |
+| 7.2 | Licensing and distribution compliance | Licensing validation passed; bounded RC risk approved; decision-record CI and merge approval pending |
+| 7.3A | Utility reliability, edge cases and privacy/security regression | Outstanding |
+| 7.3B | Cross-browser, mobile and accessibility acceptance | Outstanding |
+| 7.3C | Hosting, SEO, headers and performance acceptance | Outstanding |
 | 7.4 | Final approval, version/changelog and official release tag | Outstanding |
 | 8 | Extended utilities | Planned; scope review required |
 
