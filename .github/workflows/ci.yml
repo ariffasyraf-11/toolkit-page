@@ -23,7 +23,6 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: node scripts/generate-third-party-notices.mjs
       - run: npm run release:check
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

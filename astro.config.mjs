@@ -1,4 +1,6 @@
 import { defineConfig } from 'astro/config';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { distributionInventory } from './scripts/distribution-inventory.mjs';
@@ -15,6 +17,6 @@ if (raw) {
 export default defineConfig({
   site,
   output: 'static',
-  integrations: [react()],
+  integrations: [react(), { name: 'utilitykit-third-party-notices', hooks: { 'astro:build:done': () => { execFileSync(process.execPath, [fileURLToPath(new URL('./scripts/generate-third-party-notices.mjs', import.meta.url))], { cwd: fileURLToPath(new URL('.', import.meta.url)), stdio: 'inherit' }); } } }],
   vite: { plugins: [tailwindcss(), distributionInventory()] },
 });

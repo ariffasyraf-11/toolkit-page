@@ -12,3 +12,5 @@ CI installs the locked tree, records installed package license metadata, and col
 - Resolve or explicitly document all review exceptions, with legal advice where appropriate.
 - Record maintainer source-license decision; do not add an open-source license without approval.
 - Preserve Phase 7.3A/B/C and final release gates. No final tag.
+
+Notice generation runs in the Astro build completion hook, not only CI, so ordinary npm run build and Cloudflare static builds produce the same public notice file. Intermediate bundle evidence is removed from dist and saved in ignored release-reports. Build fails if no module evidence is emitted. CI must verify the integration before acceptance.
