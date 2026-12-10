@@ -4,7 +4,7 @@ async function ready(page:Page,path:string){
   await page.goto(path);
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
 }
-test('keyboard skip link reaches main and focus remains visible',async({page})=>{
+test('keyboard skip link reaches main and focus remains visible @desktop-smoke',async({page})=>{
   await ready(page,'/');
   await page.keyboard.press('Tab');
   const skip=page.getByRole('link',{name:'Skip to content'});
@@ -51,7 +51,7 @@ test('CSV preview is a named keyboard-focusable region with table headers',async
   await expect(region.getByRole('columnheader',{name:'id'})).toBeVisible();
   await expect(region.getByRole('table')).toHaveAccessibleName('CSV data preview');
 });
-test('clipboard denial produces a readable fallback without losing output',async({page})=>{
+test('clipboard denial produces a readable fallback without losing output @desktop-smoke @mobile-smoke',async({page})=>{
   await page.addInitScript(()=>{
     Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('Denied in test'))}});
   });
@@ -69,7 +69,7 @@ test('generator announces success without announcing generated secret',async({pa
   await expect(page.getByRole('status')).toHaveText('Password generated.');
 });
 for(const width of [320,390]){
-  test('all utilities reflow at '+width+' CSS pixels',async({page})=>{
+  test('all utilities reflow at '+width+' CSS pixels @mobile-smoke',async({page})=>{
     await page.setViewportSize({width,height:844});
     for(const path of ['/','/tools/',...slugs.map(s=>'/tools/'+s+'/')]){
       await ready(page,path);
@@ -80,7 +80,7 @@ for(const width of [320,390]){
     }
   });
 }
-test('theme colors remain readable and touch targets are sized',async({page})=>{
+test('theme colors remain readable and touch targets are sized @mobile-smoke',async({page})=>{
   await ready(page,'/tools/');
   for(const theme of ['light','dark']){
     await page.getByLabel('Color theme').selectOption(theme);

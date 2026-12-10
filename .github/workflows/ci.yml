@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -24,8 +24,15 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run release:check
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Install browser engines and system dependencies
+        run: |
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium firefox webkit; then exit 0; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 10
+          done
       - run: npm run test:e2e
+      - run: git diff --exit-code -- package.json package-lock.json
       - name: Collect dependency reports
         if: always()
         run: |

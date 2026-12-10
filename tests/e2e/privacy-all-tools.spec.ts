@@ -14,8 +14,9 @@ const cases=[
   ['url-encoder','Input text',marker+' &','Encode','Output'],
   ['hash-generator','Input text',marker,'Generate hash','Output'],
 ] as const;
+const desktopSmoke = new Set(['case-converter','text-cleaner','json-formatter','csv-to-json','base64','url-encoder','hash-generator','qr-code-generator','password-generator','csv-viewer']);
 for(const [slug,label,input,action,output] of cases){
-  test(slug+' keeps synthetic inputs and generated results local',async({page,context})=>{
+  test(slug+' keeps synthetic inputs and generated results local'+(desktopSmoke.has(slug)?' @desktop-smoke':'')+(slug==='qr-code-generator'?' @mobile-smoke':''),async({page,context})=>{
     const unexpected:string[]=[];
     const origin='http://127.0.0.1:4321';
     context.on('request',r=>{
