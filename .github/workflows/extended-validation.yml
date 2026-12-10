@@ -1,10 +1,13 @@
 name: Extended release validation
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
   extended-validation:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/phase-7.4-final-release'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -35,11 +38,32 @@ jobs:
       - run: npm run test:e2e
         env:
           UTILITYKIT_EXTENDED: 'true'
+      - name: Preserve production build evidence
+        run: |
+          cp release-reports/build-performance.json release-reports/production-build-performance.json
+          cp release-reports/distribution.json release-reports/production-distribution.json
+          cp release-reports/license-review.json release-reports/production-license-review.json
+      - name: Local browser performance baseline
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/utilitykit-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4321/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/browser-performance.mjs
       - name: Verify preview SEO build
         run: npm run build && npm run release:check
         env:
           SITE_URL: https://utilitykit.example.invalid
           PUBLIC_PREVIEW: 'true'
+      - name: Refresh compatible upstream registry evidence
+        run: |
+          mkdir -p release-reports
+          for package in 'astro@^7.4.14' 'svgo@^4.1.0' css-select css-what; do
+            npm view "$package" version dependencies engines --json >> release-reports/upstream-review.txt
+          done
       - run: git diff --exit-code -- package.json package-lock.json
       - name: Collect dependency reports
         if: always()

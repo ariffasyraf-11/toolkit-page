@@ -37,3 +37,6 @@ Keep follow-up implementation on separate branches with reviewed PRs; main remai
 
 ## Phase 7.3C scope decision
 Cloudflare Pages default domain is sufficient. Custom domain/DNS, Workers migration, Wrangler, server-side functions, storage bindings, authentication, paid security/analytics services and additional performance packages are not required. See DEPLOYMENT.md for the explicit infrastructure exclusions. Workflow #36 passed on 228ce78d (96 standard executions); live acceptance is still open, and no final gate is waived. Direct web retrieval of the supplied origin was unavailable; no live results claimed.
+
+## Phase 7.4 acceptance process
+PR #12 merged at 2b534afebd6aa88be58c58b7d49f0b749e67602a after #37 passed 96 standard executions. Use FINAL-ACCEPTANCE.md to record evidence, not assumptions. The owner-confirmed Pages origin is https://toolkit-page-2pr.pages.dev; direct retrieval on 10 December was unavailable from the assistant web tool, not proof of outage. No final release approval, risk extension or version/tag change is implied. All Gate B items remain required. Candidate review may merge separately only with explicit approval; version and tag follow final acceptance and verification of final versioned tree.
