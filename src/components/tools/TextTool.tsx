@@ -1,3 +1,4 @@
+import UtilityReady from './UtilityReady';
 import { useState } from 'react';
 import { MAX_LIVE_TEXT_BYTES } from '../../lib/limits';
 import { cleanText, convertCase, textStats, type CaseMode, type CleanOptions } from '../../lib/text';
@@ -30,7 +31,7 @@ export default function TextTool({kind}: {kind: Kind}) {
     setStatus('Download requested.');
   }
   function reset() { changeInput(''); setMode('upper'); setOptions(defaults); }
-  return <section className="space-y-5">
+  return <UtilityReady>
     <label className="block font-semibold" htmlFor="tool-input">Input text</label>
     <textarea autoComplete="off" id="tool-input" aria-invalid={!!error} aria-describedby={error?'text-limit text-error':'text-limit'} className="w-full rounded-lg border border-current/30 p-4" rows={9} value={input} onChange={e=>changeInput(e.target.value)} placeholder="Enter or paste text here" />
     <div className="flex flex-wrap gap-2">
@@ -48,5 +49,5 @@ export default function TextTool({kind}: {kind: Kind}) {
     {kind !== 'word-counter' && <div><label htmlFor="tool-output" className="mb-2 block font-semibold">Output text</label><textarea autoComplete="off" id="tool-output" className="w-full rounded-lg border border-current/30 p-4" readOnly rows={9} value={output}/></div>}
     <div className="flex flex-wrap gap-2"><button className={button} disabled={!output||!!error} onClick={copy}>Copy text</button><button className={button} disabled={!output||!!error} onClick={download}>Download text</button></div>
     <p role="status" className="text-sm">{status}</p>
-  </section>;
+  </UtilityReady>;
 }
