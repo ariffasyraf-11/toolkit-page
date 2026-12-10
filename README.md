@@ -11,7 +11,7 @@ npm run check
 npm run lint
 npm test
 npm run build
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:e2e
 ```
 The npm-generated package-lock.json is committed. Use npm ci for reproducible installs; update the lockfile only with intentional dependency changes.
@@ -49,3 +49,6 @@ The maintainer merged the validated Phase 7 release candidate into main after wo
 
 ## Source copyright and third-party software
 Original UtilityKit source retains existing copyright. No new open-source license is granted. Third-party software remains subject to its own license terms. Production builds generate third-party notices; see [licensing review](docs/LICENSE-COMPLIANCE.md).
+
+## Browser validation
+Standard `npm run test:e2e` runs the balanced five-environment suite (69 executions). Full release validation runs all 175: PowerShell `$env:UTILITYKIT_EXTENDED='true'; npm run test:e2e` (then remove the environment variable); POSIX `UTILITYKIT_EXTENDED=true npm run test:e2e`. See [accessibility](docs/ACCESSIBILITY.md) and [release requirements](docs/RELEASE.md).

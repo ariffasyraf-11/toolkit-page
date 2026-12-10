@@ -14,8 +14,9 @@ const cases=[
   ['url-encoder','Input text',marker+' &','Encode','Output'],
   ['hash-generator','Input text',marker,'Generate hash','Output'],
 ] as const;
+const desktopSmoke = new Set(['case-converter','text-cleaner','json-formatter','csv-to-json','base64','url-encoder','hash-generator','qr-code-generator','password-generator','csv-viewer']);
 for(const [slug,label,input,action,output] of cases){
-  test(slug+' keeps synthetic inputs and generated results local',async({page,context})=>{
+  test(slug+' keeps synthetic inputs and generated results local'+(desktopSmoke.has(slug)?' @desktop-smoke':'')+(slug==='qr-code-generator'?' @mobile-smoke':''),async({page,context})=>{
     const unexpected:string[]=[];
     const origin='http://127.0.0.1:4321';
     context.on('request',r=>{
@@ -50,6 +51,9 @@ for(const [slug,label,input,action,output] of cases){
     if(generated.length>12)expect(serialized).not.toContain(generated);
     await page.reload();
     await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    if(label==='Input text'||label==='Text or URL')await expect(page.getByLabel(label,{exact:true})).toHaveValue('');
+    if(slug==='qr-code-generator')await expect(page.getByRole('img',{name:'Generated QR code'})).toHaveCount(0);
+    if(slug==='csv-viewer')await expect(page.getByRole('table')).toHaveCount(0);
     if(output==='Generated output')await expect(page.getByLabel(output,{exact:true})).toHaveCount(0);
     else if(output)await expect(page.getByLabel(output,{exact:true})).toHaveValue('');
     expect(unexpected).toEqual([]);
