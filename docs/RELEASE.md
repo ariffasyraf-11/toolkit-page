@@ -18,7 +18,7 @@ Complete and record evidence before declaring v1.0.0 or creating the final relea
 - [ ] Review transitive package licenses, distributed bundles, required notices/attribution and supply-chain risks; resolve obligations. Workflow #22 reviewed eight MIT contributors with notices and no automatic exceptions; verify completeness and live notice in final acceptance. Inventory is not legal clearance.
 - [x] Phase 7.1 direct tooling modernization: workflow #19 passed and PR #8 merged at f9bb6aca74cc2e914c484ecd3601e304713076ad.
 - [ ] Review remaining upstream API deprecation warnings again at final acceptance.
-- [ ] Reconcile root Node engine minimum with locked Astro requirement >=22.23.4; manifest updated in Phase 7.3A, npm-generated lockfile and final CI still required.
+- [ ] Node engine minimum reconciled to >=22.23.4 in manifest and verified npm-generated lockfile; final current-head immutable CI still required.
 - [ ] Configure verified production SITE_URL (HTTPS origin), verify canonical URLs, sitemap and robots. Set PUBLIC_PREVIEW=true for previews and consider access controls.
 - [ ] Verify actual Cloudflare deployment, HTTPS, response headers/CSP, real HTTP 404 status, clipboard/downloads and live network behavior for all utilities. Review host logging/analytics and privacy notice with operator.
 - [ ] Perform mobile, cross-browser and keyboard/accessibility acceptance testing.
@@ -29,6 +29,6 @@ Complete and record evidence before declaring v1.0.0 or creating the final relea
 - [ ] Update version/changelog and create the official release tag only after final acceptance.
 
 ## Validation and maintenance
-npm run release:check verifies expected files and reports uncompressed output sizes, not browser performance. The current browser network test covers representative JSON, QR and hash operations on local preview, not all live tools. CI exports audit, dependency tree, lockfile and license inventory and fails on high/critical audit findings. Zero reported vulnerabilities is not a security guarantee. See [SECURITY-REVIEW.md](SECURITY-REVIEW.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
+npm run release:check verifies expected files and reports uncompressed output sizes, not browser performance. Phase 7.3A adds local preview privacy regressions for all 12 tools; final CI and live production verification remain required. CI exports audit, dependency tree, lockfile and license inventory and fails on high/critical audit findings. Zero reported vulnerabilities is not a security guarantee. See [SECURITY-REVIEW.md](SECURITY-REVIEW.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Keep follow-up implementation on separate branches with reviewed PRs; main remains the deployment branch. No hosting settings or release tag are changed by RC approval.

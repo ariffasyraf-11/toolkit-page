@@ -106,3 +106,6 @@ GitHub Actions checkout, setup-node and upload-artifact move from v4 to v5 (Node
 Phase 7.1 follow-up: upload-artifact v6 targets Node 24; ESLint ^10.16.0 and typescript-eslint ^8.74.0 selected, Node 22 minimum raised to 22.13. Actual resolved tree and audit pending migration CI. No runtime package ranges changed.
 
 Workflow #16 verified ESLint 10.16.0, typescript-eslint 8.74.0 and Node 22.23.5; zero reported vulnerabilities. Exact generated lockfile imported; permanent engine-strict npm ci restored. Final current-head validation and license review pending. Transitive Node API warnings remain tracked.
+
+## Phase 7.3A baseline
+Node minimum raised to 22.23.4; exact npm-generated lockfile verified and committed, no resolved dependencies changed. No new external API or package. Phase 7.3A expands local privacy regression coverage to all twelve tools; final CI and live host verification remain outstanding.
