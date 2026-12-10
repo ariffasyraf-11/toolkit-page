@@ -46,3 +46,6 @@ See [release checklist](docs/RELEASE.md) and [deployment guide](docs/DEPLOYMENT.
 See [dependency security review](docs/SECURITY-REVIEW.md) for the Phase 7 audit and remediation status.
 
 The maintainer merged the validated Phase 7 release candidate into main after workflow #14 passed. This is not final public release acceptance. Remaining license, maintenance, hosting and quality checks are tracked in [RELEASE.md](docs/RELEASE.md). No final version tag is created by the RC merge.
+
+## Source copyright and third-party software
+Original UtilityKit source retains existing copyright. No new open-source license is granted. Third-party software remains subject to its own license terms. Production builds generate third-party notices; see [licensing review](docs/LICENSE-COMPLIANCE.md).

@@ -26,3 +26,14 @@ test('representative utility processing makes no remote requests',async({page})=
   await expect(page.getByLabel('Output',{exact:true})).toHaveValue(/^[a-f0-9]{64}$/);
   expect(external).toEqual([]);
 });
+
+test('public third-party notices are accessible and include core browser libraries',async({page,request})=>{
+  await page.goto('/about/');
+  await expect(page.getByRole('link',{name:'Third-party software notices'})).toHaveAttribute('href','/third-party-notices.txt');
+  const response=await request.get('/third-party-notices.txt');
+  expect(response.ok()).toBeTruthy();
+  const body=await response.text();
+  for(const name of ['react ','react-dom ','papaparse ','qrcode ','tailwindcss '])expect(body).toContain(name);
+  expect(body).toContain('Copyright');
+  expect(body).toContain('no new open-source license is granted');
+});
