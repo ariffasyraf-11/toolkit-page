@@ -9,3 +9,6 @@ New unit regressions cover all twelve utilities and shared boundaries. Browser p
 
 ## Dependency and security
 Root Node minimum raised to 22.23.4 to match locked Astro. Temporary lockfile generation in CI must be removed after exact generated lockfile is committed; verify no unintended dependency resolution changes. Existing bounded R-7.2-01 exception remains limited and expires as documented. Reassess on new advisory, compatible patch, exposure change or final acceptance; no new exception. CSP remains compatibility-first; live testing and tightening investigation in 7.3C.
+
+## Workflow #27 findings
+Run 48488201303: 27 unit tests passed, 24/26 browser tests passed; password and UUID exact generated-output label lookup failed. Explicit label association added; reload asserts absence for conditionally rendered generator results rather than an empty textarea. Artifact 16374275055: npm-generated lockfile v3, 307088 bytes, SHA256 9f734e57647cb4340db386043a8e169be7fe191dd44210b4859452c4f46e6efb; compared with Phase 7.1 lockfile, only root engine metadata changed, no resolved dependency entries changed. Audit has exactly the three R-7.2-01 advisories and four moderate entries, no high/critical. Eight MIT distribution entries and empty license exception list. Build 508898 bytes, JS 292567 bytes, 21 required outputs. Final locked CI required.

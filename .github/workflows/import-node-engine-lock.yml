@@ -1,0 +1,41 @@
+name: Import verified Node engine lockfile
+on:
+  push:
+    branches: [feature/phase-7.3a-utility-reliability-security]
+    paths: [.github/workflows/import-node-engine-lock.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: feature/phase-7.3a-utility-reliability-security
+      - uses: actions/download-artifact@v5
+        with:
+          name: dependency-reports
+          run-id: 48488201303
+          github-token: ${{ github.token }}
+          path: verified-lock
+      - name: Verify exact artifact and commit
+        run: |
+          echo '9f734e57647cb4340db386043a8e169be7fe191dd44210b4859452c4f46e6efb  verified-lock/package-lock.json' | sha256sum -c -
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const before=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          const after=JSON.parse(fs.readFileSync('verified-lock/package-lock.json','utf8'));
+          const manifest=JSON.parse(fs.readFileSync('package.json','utf8'));
+          assert.equal(after.lockfileVersion,3);
+          for(const key of ['name','version','dependencies','devDependencies','engines'])assert.deepEqual(after.packages[''][key],manifest[key]);
+          before.packages[''].engines=manifest.engines;
+          assert.deepEqual(after,before);
+          JS
+          cp verified-lock/package-lock.json package-lock.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package-lock.json
+          git commit -m 'chore: import verified npm Node engine lockfile'
+          git push origin HEAD:feature/phase-7.3a-utility-reliability-security

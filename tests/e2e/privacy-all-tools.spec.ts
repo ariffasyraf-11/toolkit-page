@@ -44,7 +44,8 @@ for(const [slug,label,input,action,output] of cases){
     expect(serialized).not.toContain(marker);
     if(generated.length>12)expect(serialized).not.toContain(generated);
     await page.reload();
-    if(output)await expect(page.getByLabel(output,{exact:true})).toHaveValue('');
+    if(output==='Generated output')await expect(page.getByLabel(output,{exact:true})).toHaveCount(0);
+    else if(output)await expect(page.getByLabel(output,{exact:true})).toHaveValue('');
     expect(unexpected).toEqual([]);
   });
 }
