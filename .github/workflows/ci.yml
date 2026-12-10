@@ -15,6 +15,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - run: npm install --package-lock-only --ignore-scripts --engine-strict
       - run: npm ci --engine-strict
       - run: npm ls eslint typescript-eslint
       - run: node --version

@@ -10,13 +10,15 @@ Phase 7 is a release candidate (RC), not a certified final public release. On 3 
 - [x] Explicit maintainer approval to merge as an RC, not final release.
 - [x] Workflow #14 (47039229290) passed on 9c5d68aa2f09d449c63c8f39157fa050bdba6ae6; PR #7 merged to main at f9c3266e0d2818f3c53c2b8bcb3e24d8de4a64d2. No checks bypassed.
 
+- [x] Phase 7.2 PR #9 merged at 3b67c16d434e23cc5b4b83fc4ae05c3509123cc7 after workflow #25 and bounded RC approval.
+
 ## Gate B — Final public release acceptance (outstanding)
 Complete and record evidence before declaring v1.0.0 or creating the final release tag:
 - [x] Maintainer decision 10 December 2026: retain existing copyright; no new open-source license granted.
 - [ ] Review transitive package licenses, distributed bundles, required notices/attribution and supply-chain risks; resolve obligations. Workflow #22 reviewed eight MIT contributors with notices and no automatic exceptions; verify completeness and live notice in final acceptance. Inventory is not legal clearance.
 - [x] Phase 7.1 direct tooling modernization: workflow #19 passed and PR #8 merged at f9bb6aca74cc2e914c484ecd3601e304713076ad.
 - [ ] Review remaining upstream API deprecation warnings again at final acceptance.
-- [ ] Reconcile root Node engine minimum with locked Astro requirement >=22.23.4; use compatible patched Node 22 in the meantime.
+- [ ] Reconcile root Node engine minimum with locked Astro requirement >=22.23.4; manifest updated in Phase 7.3A, npm-generated lockfile and final CI still required.
 - [ ] Configure verified production SITE_URL (HTTPS origin), verify canonical URLs, sitemap and robots. Set PUBLIC_PREVIEW=true for previews and consider access controls.
 - [ ] Verify actual Cloudflare deployment, HTTPS, response headers/CSP, real HTTP 404 status, clipboard/downloads and live network behavior for all utilities. Review host logging/analytics and privacy notice with operator.
 - [ ] Perform mobile, cross-browser and keyboard/accessibility acceptance testing.

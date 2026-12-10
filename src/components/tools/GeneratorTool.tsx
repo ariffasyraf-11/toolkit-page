@@ -39,7 +39,7 @@ export default function GeneratorTool({kind}:{kind:Kind}) {
     {error&&<p role="alert">{error}</p>}
     {output&&(qr?<img src={output} alt="Generated QR code" className="max-w-full h-auto bg-white" width={Number(size)} height={Number(size)}/>:<label className="block">Generated output<textarea readOnly className="mt-2 w-full rounded border p-3 font-mono" rows={5} value={output}/></label>)}
     <div className="flex flex-wrap gap-2">{!qr&&<button className={button} disabled={!output} onClick={()=>void copy()}>Copy output</button>}<button className={button} disabled={!output} onClick={()=>void download()}>{qr?'Download PNG':'Download text'}</button></div>
-    {password&&<p className="text-sm opacity-80">Generated using browser cryptographic randomness. Copy or download only on a trusted device.</p>}
+    {password&&<p className="text-sm opacity-80">Generated using browser cryptographic randomness. Copy or download only on a trusted device. Downloads are unencrypted plaintext files; the clipboard may retain your password.</p>}
     <p role="status">{status}</p>
   </section>;
 }

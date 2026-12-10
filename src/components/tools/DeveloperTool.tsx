@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { encodeBase64, decodeBase64, convertUrl, hashBytes, hashText, type HashAlgorithm } from '../../lib/developer';
+import { boundedOutput } from '../../lib/limits';
 import { downloadFile } from '../../lib/download';
 type Kind = 'base64' | 'url-encoder' | 'hash-generator';
 const button = 'rounded-lg border border-current/30 px-4 py-2 disabled:opacity-50';
@@ -30,7 +31,7 @@ export default function DeveloperTool({kind}: {kind: Kind}) {
         if(new Blob([input]).size>maxSize)throw new Error('Input exceeds 5 MiB.');
         value=hash?await hashText(input,algorithm):kind==='base64'?(mode==='encode'?encodeBase64(input):decodeBase64(input)):convertUrl(input,mode,component);
       }
-      if(token===generation.current){setOutput(value);setStatus('Processed successfully.');}
+      if(token===generation.current){setOutput(boundedOutput(value));setStatus('Processed successfully.');}
     }catch(err){if(token===generation.current)setError(err instanceof Error?err.message:'Processing failed.');}
   }
   async function copy(){try{await navigator.clipboard.writeText(output);setStatus('Copied.');}catch{setStatus('Copy unavailable. Select the output manually.');}}
