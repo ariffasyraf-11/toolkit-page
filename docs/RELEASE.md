@@ -21,7 +21,8 @@ Complete and record evidence before declaring v1.0.0 or creating the final relea
 - [ ] Verify actual Cloudflare deployment, HTTPS, response headers/CSP, real HTTP 404 status, clipboard/downloads and live network behavior for all utilities. Review host logging/analytics and privacy notice with operator.
 - [ ] Perform mobile, cross-browser and keyboard/accessibility acceptance testing.
 - [ ] Review bundle measurements and benchmark target-device performance; establish appropriate budgets.
-- [ ] Resolve R-7.2-01 or obtain explicit bounded maintainer acceptance for the RC; workflow #23 found no compatible patch. Reassess before final release; no forced Astro downgrade. See SECURITY-REVIEW.md.
+- [x] Bounded RC risk acceptance R-7.2-01 approved by maintainer on 10 December 2026; workflow #23 found no compatible patch. See SECURITY-REVIEW.md.
+- [ ] Reassess R-7.2-01 weekly during release work and on changed exposure/severity or compatible patch; resolve or obtain a new explicit decision before expiration (no later than 10 January 2027 or final release acceptance). RC exception does not transfer to final release.
 - [ ] Recheck security audit and licenses against the final locked tree; record evidence and obtain explicit final release approval.
 - [ ] Update version/changelog and create the official release tag only after final acceptance.
 
