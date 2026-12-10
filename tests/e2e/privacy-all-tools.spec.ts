@@ -50,6 +50,9 @@ for(const [slug,label,input,action,output] of cases){
     if(generated.length>12)expect(serialized).not.toContain(generated);
     await page.reload();
     await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    if(label==='Input text'||label==='Text or URL')await expect(page.getByLabel(label,{exact:true})).toHaveValue('');
+    if(slug==='qr-code-generator')await expect(page.getByRole('img',{name:'Generated QR code'})).toHaveCount(0);
+    if(slug==='csv-viewer')await expect(page.getByRole('table')).toHaveCount(0);
     if(output==='Generated output')await expect(page.getByLabel(output,{exact:true})).toHaveCount(0);
     else if(output)await expect(page.getByLabel(output,{exact:true})).toHaveValue('');
     expect(unexpected).toEqual([]);

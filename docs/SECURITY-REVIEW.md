@@ -30,3 +30,6 @@ The maintainer explicitly accepted bounded risk R-7.2-01 for continued release c
 
 ## Phase 7.3A audit refresh (workflow #27)
 Artifact 16374275055: same three css-what advisories and four moderate affected packages covered by R-7.2-01, no low/high/critical or other advisory entries. Verified lockfile differs only in root engine metadata; no resolved package changes. Root Node minimum now >=22.23.4. This is audit scope verification, not a fresh upstream registry patch search. Preserve weekly upstream review, expiration and final reassessment. Final immutable CI pending.
+
+## Phase 7.3B browser privacy follow-up
+Workflow #32 revealed Firefox reload restoration of seven utility outputs despite passing earlier network/storage checks. Native form-state restoration is suspected; utility autocomplete disabled and regression checks strengthened. Do not claim browser/OS retention is fully controllable. Audit summary remains four moderate findings and high/critical gate passed; individual advisory identity requires artifact review before final acceptance. R-7.2-01 scope and expiry unchanged.
