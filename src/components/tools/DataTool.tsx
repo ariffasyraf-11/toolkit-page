@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { csvToJson, formatJson, parseCsv, type CsvTable } from '../../lib/data';
+import { boundedOutput } from '../../lib/limits';
 import { downloadFile } from '../../lib/download';
 type Kind = 'json-formatter' | 'csv-viewer' | 'csv-to-json';
 const maxSize = 5 * 1024 * 1024;
@@ -31,8 +32,8 @@ export default function DataTool({kind}: {kind: Kind}) {
     invalidate();
     try {
       if (new Blob([input]).size > maxSize) throw new Error('Input exceeds the 5 MiB limit.');
-      if (json) setOutput(formatJson(input, indent === 'minify' ? null : Number(indent)));
-      else { const parsed = parseCsv(input,delimiter); setTable(parsed); if(kind === 'csv-to-json') setOutput(csvToJson(parsed)); }
+      if (json) setOutput(boundedOutput(formatJson(input, indent === 'minify' ? null : Number(indent))));
+      else { const parsed = parseCsv(input,delimiter); if(kind === 'csv-to-json') setOutput(boundedOutput(csvToJson(parsed))); else setTable(parsed); }
       setStatus('Processed successfully.');
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to process input.'); }
   }
@@ -46,6 +47,7 @@ export default function DataTool({kind}: {kind: Kind}) {
     </label>
     <label className="block font-semibold" htmlFor="data-input">Input text</label>
     <textarea id="data-input" className="w-full rounded-lg border border-current/30 p-4 font-mono" rows={9} value={input} onChange={e=>change(e.target.value)} />
+    {json && <p className="text-sm">Formatting uses JavaScript numbers: large integers may lose precision, duplicate keys retain the last value, and numeric notation or key order may change. Keep the original for exact data preservation.</p>}
     <label className="block">{json?'Output format':'Delimiter'}
       {json?<select className="ml-3 rounded border p-2" value={indent} onChange={e=>{invalidate();setIndent(e.target.value);}}><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="minify">Minified</option></select>:
       <select className="ml-3 rounded border p-2" value={delimiter} onChange={e=>{invalidate();setDelimiter(e.target.value);}}><option value="">Auto detect</option><option value=",">Comma</option><option value=";">Semicolon</option><option value={'\t'}>Tab</option><option value="|">Pipe</option></select>}

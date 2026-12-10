@@ -3,7 +3,7 @@
 A browser-first toolkit designed for static Astro deployment on Cloudflare Pages. Phase 5 includes all 12 MVP tools across four categories.
 
 ## Local setup
-Use Node.js 22 LTS (at least 22.23.4 for the current locked Astro dependency; the root engine declaration will be reconciled in a subsequent validated change).
+Use Node.js 22 (at least 22.23.4; match the committed lockfile).
 ```sh
 npm ci
 npm run dev
@@ -23,10 +23,10 @@ See [architecture](docs/ARCHITECTURE.md), [development](docs/DEVELOPMENT.md), [d
 Use `npm ci` for a fresh clone, clean reinstall or after pulling a changed lockfile. It installs the committed versions without rewriting the lockfile. Use `npm install <package>` or `npm install -D <package>` when intentionally adding dependencies; `npm update` and `npm uninstall <package>` are also supported. Review and commit both package.json and package-lock.json when changed, then run audit and tests. Normal local development only needs `npm run dev` after installation.
 
 ## Text utilities
-Text is processed in the browser. Word counts use whitespace-separated tokens; character counts use Unicode code points, not grapheme clusters. Case conversion uses simple Unicode-aware rules, not linguistic title casing. Text Cleaner normalizes line endings to LF. Inputs are not stored.
+Text is processed in the browser. Word counts use whitespace-separated tokens; character counts use Unicode code points, not grapheme clusters. Case conversion uses simple Unicode-aware rules, not linguistic title casing. Text Cleaner normalizes line endings to LF. Live text inputs are limited to 256 KiB UTF-8. Inputs are not stored.
 
 ## Data utilities
-JSON formatting/minification uses native JSON parsing (large numbers follow JavaScript precision). CSV uses Papa Parse, requires unique nonblank headers and equal row widths, preserves strings, supports delimiter selection, UTF-8 files up to 5 MiB and 50-row previews. Processing and downloads are local.
+JSON formatting/minification uses native JSON parsing (large numbers follow JavaScript precision). CSV uses Papa Parse, requires unique nonblank headers and equal row widths, preserves strings, supports delimiter selection, UTF-8 files up to 5 MiB, 500 CSV columns, 100,000 data rows and 50-row CSV Viewer previews. Generated text output is bounded at 10,485,760 UTF-16 code units after serialization. JSON rejects nonfinite numeric results; large integers and duplicate keys retain native JavaScript limitations. Processing and downloads are local.
 
 ## Generators
 QR codes use qrcode and support PNG download at 256, 512 or 1024 pixels. Passwords use rejection-sampled Web Crypto randomness, 8–128 characters and selected character groups. UUIDs use crypto.randomUUID (1–100 per batch). Secure contexts are required for browser crypto features. No generated values are persisted.
