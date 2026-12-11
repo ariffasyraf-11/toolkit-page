@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import {gotoReady,waitForReady} from './ready';
 const marker='utilitykit-private-synthetic-734';
 const cases=[
   ['word-counter','Input text',marker,'',''],
@@ -23,8 +24,7 @@ for(const [slug,label,input,action,output] of cases){
       const u=new URL(r.url());
       if(['http:','https:'].includes(u.protocol)&&(u.origin!==origin||r.method()!=='GET'||r.url().includes(marker)||r.postData()))unexpected.push(r.method()+' '+r.url());
     });
-    await page.goto('/tools/'+slug+'/');
-    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    await gotoReady(page,'/tools/'+slug+'/');
     await page.getByLabel(label,{exact:true}).fill(input);
     if(action)await page.getByRole('button',{name:action,exact:true}).click();
     if(output){
@@ -50,7 +50,7 @@ for(const [slug,label,input,action,output] of cases){
     expect(serialized).not.toContain(marker);
     if(generated.length>12)expect(serialized).not.toContain(generated);
     await page.reload();
-    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    await waitForReady(page);
     if(label==='Input text'||label==='Text or URL')await expect(page.getByLabel(label,{exact:true})).toHaveValue('');
     if(slug==='qr-code-generator')await expect(page.getByRole('img',{name:'Generated QR code'})).toHaveCount(0);
     if(slug==='csv-viewer')await expect(page.getByRole('table')).toHaveCount(0);
@@ -60,12 +60,12 @@ for(const [slug,label,input,action,output] of cases){
   });
 }
 test('oversized text and file inputs produce controlled errors',async({page})=>{
-  await page.goto('/tools/word-counter/');
+  await gotoReady(page,'/tools/word-counter/');
   await page.getByLabel('Input text').fill('x'.repeat(256*1024+1));
   await expect(page.getByRole('alert')).toContainText('256 KiB');
   await page.getByRole('button',{name:'Reset',exact:true}).click();
   await expect(page.getByRole('alert')).toHaveCount(0);
-  await page.goto('/tools/json-formatter/');
+  await gotoReady(page,'/tools/json-formatter/');
   await page.locator('input[type=file]').setInputFiles({name:'large.json',mimeType:'application/json',buffer:Buffer.alloc(5*1024*1024+1)});
   await expect(page.getByRole('alert')).toContainText('5 MiB');
 });

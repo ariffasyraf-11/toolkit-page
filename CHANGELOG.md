@@ -1,7 +1,14 @@
 # Changelog
 
+## Unreleased — Final release candidate
+- Phase 7.2 distribution inventory and third-party notices; existing copyright retained.
+- Phase 7.3A input bounds, reliability and all-tool privacy regression coverage.
+- Phase 7.3B five browser environments, keyboard/accessibility improvements, Firefox form restoration correction and balanced/extended validation.
+- Phase 7.3C static SEO/header checks, preview indexing safeguards, asset budgets and live verification scripts; default Cloudflare Pages architecture confirmed.
+- Phase 7.4 acceptance evidence collection only. Final version/tag pending all gates and explicit approval.
+
 ## Unreleased — Phase 7.1 maintenance
-- Modernize CI action runtime and ESLint configuration; document dependency commands. Workflow #16 passed with ESLint 10 and upload-artifact v6; generated lockfile committed and engine-strict npm ci restored. Final CI and merge approval pending.
+- Modernize CI action runtime and ESLint configuration; document dependency commands. Workflow #16 passed with ESLint 10 and upload-artifact v6; generated lockfile committed and engine-strict npm ci restored. Final workflow #19 passed and PR #8 merged.
 
 ## Unreleased — Phase 7 release candidate
 - About and privacy pages, custom 404, metadata, optional canonical origin, sitemap and robots.

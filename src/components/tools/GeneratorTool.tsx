@@ -1,3 +1,4 @@
+import UtilityReady from './UtilityReady';
 import { useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { generatePassword, generateUuids, type Group } from '../../lib/generators';
@@ -31,7 +32,7 @@ export default function GeneratorTool({kind}:{kind:Kind}) {
     if(qr){try{const blob=await (await fetch(output)).blob();downloadFile(blob,'qrcode.png','image/png');}catch{setError('Unable to download QR code.');}}
     else downloadFile(output,password?'password.txt':'uuids.txt','text/plain');
   }
-  return <section className="space-y-5">
+  return <UtilityReady>
     {qr?<><label className="block">Text or URL<textarea autoComplete="off" className="mt-2 w-full rounded border p-3" rows={5} value={input} onChange={e=>{invalidate();setInput(e.target.value);}}/></label><label>Image size<select autoComplete="off" className="ml-2 rounded border p-2" value={size} onChange={e=>{invalidate();setSize(e.target.value);}}>{[256,512,1024].map(n=><option key={n} value={n}>{n} × {n}</option>)}</select></label></>:
       password?<><label className="block">Password length<input autoComplete="off" className="ml-2 rounded border p-2" type="number" min={8} max={128} value={length} onChange={e=>{invalidate();setLength(e.target.value);}}/></label><fieldset><legend className="font-semibold">Character groups</legend>{(['upper','lower','digits','symbols'] as const).map(group=><label key={group} className="flex gap-2"><input autoComplete="off" type="checkbox" checked={groups.includes(group)} onChange={e=>{invalidate();setGroups(old=>e.target.checked?[...old,group]:old.filter(g=>g!==group));}}/>{group}</label>)}</fieldset></>:
       <label className="block">UUID count<input autoComplete="off" className="ml-2 rounded border p-2" type="number" min={1} max={100} value={count} onChange={e=>{invalidate();setCount(e.target.value);}}/></label>}
@@ -41,5 +42,5 @@ export default function GeneratorTool({kind}:{kind:Kind}) {
     <div className="flex flex-wrap gap-2">{!qr&&<button className={button} disabled={!output} onClick={()=>void copy()}>Copy output</button>}<button className={button} disabled={!output} onClick={()=>void download()}>{qr?'Download PNG':'Download text'}</button></div>
     {password&&<p className="text-sm opacity-80">Generated using browser cryptographic randomness. Copy or download only on a trusted device. Downloads are unencrypted plaintext files; the clipboard may retain your password.</p>}
     <p role="status">{status}</p>
-  </section>;
+  </UtilityReady>;
 }

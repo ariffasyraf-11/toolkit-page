@@ -1,3 +1,4 @@
+import UtilityReady from './UtilityReady';
 import { useRef, useState } from 'react';
 import { csvToJson, formatJson, parseCsv, type CsvTable } from '../../lib/data';
 import { boundedOutput } from '../../lib/limits';
@@ -41,7 +42,7 @@ export default function DataTool({kind}: {kind: Kind}) {
     try { await navigator.clipboard.writeText(output);setStatus('Copied to clipboard.'); }
     catch { setStatus('Copy unavailable. Select the output and copy manually.'); }
   }
-  return <section className="space-y-5">
+  return <UtilityReady>
     <label className="block">Select {json?'JSON':'CSV'} file (up to 5 MiB)
       <input autoComplete="off" ref={fileRef} type="file" accept={json?'.json,application/json':'.csv,.tsv,text/csv,text/plain'} className="mt-2 block max-w-full" onChange={e=>{void loadFile(e.target.files?.[0]);e.target.value='';}} />
     </label>
@@ -65,5 +66,5 @@ export default function DataTool({kind}: {kind: Kind}) {
     </div>}
     {kind!=='csv-viewer' && <div><label htmlFor="data-output" className="mb-2 block font-semibold">Output JSON</label><textarea autoComplete="off" id="data-output" readOnly value={output} className="w-full rounded-lg border border-current/30 p-4 font-mono" rows={9}/><div className="mt-2 flex flex-wrap gap-2"><button className={button} disabled={!output} onClick={copy}>Copy JSON</button><button className={button} disabled={!output} onClick={()=>downloadFile(output,'output.json','application/json')}>Download JSON</button></div></div>}
     <p role="status">{status}</p>
-  </section>;
+  </UtilityReady>;
 }

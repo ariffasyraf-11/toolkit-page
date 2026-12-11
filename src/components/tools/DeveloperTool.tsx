@@ -1,3 +1,4 @@
+import UtilityReady from './UtilityReady';
 import { useRef, useState } from 'react';
 import { encodeBase64, decodeBase64, convertUrl, hashBytes, hashText, type HashAlgorithm } from '../../lib/developer';
 import { boundedOutput } from '../../lib/limits';
@@ -36,7 +37,7 @@ export default function DeveloperTool({kind}: {kind: Kind}) {
   }
   async function copy(){try{await navigator.clipboard.writeText(output);setStatus('Copied.');}catch{setStatus('Copy unavailable. Select the output manually.');}}
   function reset(){invalidate();setInput('');setMode('encode');setComponent(true);setAlgorithm('SHA-256');setSource('text');setFile(null);if(fileRef.current)fileRef.current.value='';}
-  return <section className="space-y-5">
+  return <UtilityReady>
     {hash?<><label className="block">Hash algorithm<select autoComplete="off" className="ml-2 rounded border p-2" value={algorithm} onChange={e=>{invalidate();setAlgorithm(e.target.value as HashAlgorithm);}}><option>SHA-256</option><option>SHA-512</option></select></label><fieldset className="flex gap-4"><legend>Input source</legend>{(['text','file'] as const).map(item=><label key={item}><input autoComplete="off" type="radio" name="source" checked={source===item} onChange={()=>{invalidate();setSource(item);}}/> {item}</label>)}</fieldset></>:
     <fieldset className="flex gap-4"><legend>Operation</legend>{(['encode','decode'] as const).map(item=><label key={item}><input autoComplete="off" type="radio" name="mode" checked={mode===item} onChange={()=>{invalidate();setMode(item);}}/> {item==='encode'?'Encode':'Decode'}</label>)}</fieldset>}
     {kind==='url-encoder'&&<label className="block"><input autoComplete="off" type="checkbox" checked={component} onChange={e=>{invalidate();setComponent(e.target.checked);}}/> Encode/decode URL component (uncheck for full URI)</label>}
@@ -48,5 +49,5 @@ export default function DeveloperTool({kind}: {kind: Kind}) {
     <div className="flex gap-2 flex-wrap"><button className={button} disabled={!output} onClick={()=>void copy()}>Copy output</button><button className={button} disabled={!output} onClick={()=>downloadFile(output,kind+'.txt','text/plain')}>Download text</button></div>
     <p className="text-sm opacity-80">{hash?'Hashes are not encryption and plain SHA hashes are not suitable for password storage.':kind==='base64'?'Standard padded Base64 for UTF-8 text. Encoding is not encryption.':'URL component mode escapes reserved characters; full URI mode preserves URI delimiters. Plus signs are not converted to spaces.'}</p>
     <p role="status">{status}</p>
-  </section>;
+  </UtilityReady>;
 }

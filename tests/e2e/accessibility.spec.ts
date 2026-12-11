@@ -1,9 +1,6 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect} from '@playwright/test';
+import {gotoReady as ready} from './ready';
 const slugs=['word-counter','case-converter','text-cleaner','json-formatter','csv-viewer','csv-to-json','qr-code-generator','password-generator','uuid-generator','base64','url-encoder','hash-generator'];
-async function ready(page:Page,path:string){
-  await page.goto(path);
-  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-}
 test('keyboard skip link reaches main and focus remains visible @desktop-smoke',async({page})=>{
   await ready(page,'/');
   await page.keyboard.press('Tab');
